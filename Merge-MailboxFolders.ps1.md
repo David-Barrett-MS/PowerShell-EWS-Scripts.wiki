@@ -4,7 +4,7 @@
 
 ## Examples
 
-.\Merge-MailboxFolder.ps1 -SourceMailbox mailbox@domain.com -TargetArchive -MergeFolderList @{“Inbox” = “Inbox”} -ProcessSubfolders -CreateTargetFolder -Office365 -Credentials (Get-Credential)
+`.\Merge-MailboxFolder.ps1 -SourceMailbox mailbox@domain.com -TargetArchive -MergeFolderList @{“Inbox” = “Inbox”} -ProcessSubfolders -CreateTargetFolder -Office365 -Credentials (Get-Credential)`
 
 The above will move all items from the primary mailbox Inbox to the archive mailbox Inbox for the specified mailbox.  Subfolders will be processed and folders created as necessary.
 
