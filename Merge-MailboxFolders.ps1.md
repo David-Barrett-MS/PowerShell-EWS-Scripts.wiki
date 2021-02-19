@@ -1,6 +1,12 @@
 # Summary
 
-A PowerShell script that uses EWS (requires the EWS Managed API) to merge folders within a mailbox.  It can be used for multiple folders, and automated against multiple mailboxes.  The script handles throttling and so works against large Office 365 mailboxes.
+[Merge-MailboxFolders.ps1](https://github.com/David-Barrett-MS/PowerShell-EWS-Scripts/blob/master/Legacy/Merge-MailboxFolder.ps1) is a PowerShell script that uses EWS (requires the EWS Managed API) to merge folders within a mailbox.  It can be used for multiple folders, and automated against multiple mailboxes.  The script handles throttling and so works against large Office 365 mailboxes.
+
+## Examples
+
+.\Merge-MailboxFolder.ps1 -SourceMailbox mailbox@domain.com -TargetArchive -MergeFolderList @{“Inbox” = “Inbox”} -ProcessSubfolders -CreateTargetFolder -Office365 -Credentials (Get-Credential)
+
+The above will move all items from the primary mailbox Inbox to the archive mailbox Inbox for the specified mailbox.  Subfolders will be processed and folders created as necessary.
 
 ## Parameters
 
@@ -56,3 +62,36 @@ A PowerShell script that uses EWS (requires the EWS Managed API) to merge folder
 
 `-Credential`: Credentials used to authenticate with EWS (provided as `PSCredential`).
 
+`-OAuth`: when specified, will use OAuth to access the mailbox (required for MFA enabled accounts) - this requires the ADAL dlls to be available.
+
+`-OAuthClientId`: The application Id as registered in Azure AD.  If not specified, a global registration will be used that supports delegated access only.
+
+`-OAuthTenantId`: The tenant Id in which the application is registered.  If missing, application is assumed to be multi-tenant and the common log-in URL will be used.
+
+`-OAuthRedirectUri`: The redirect Uri of the Azure registered application.
+
+`-Impersonate`: If set, ApplicationImpersonation is used to access the mailbox(es).
+
+`-EwsUrl`: EWS Url (if omitted, and -Office365 not specified, then autodiscover is used).
+
+`-Office365`: If set, requests are directed to Office 365 endpoint (overrides -EwsUrl).
+
+`-Exchange2007`: By default, script will specify Exchange 2010 (to work with 2010 and higher).  If using 2007, this switch must be specified.
+
+`-EWSManagedApiPath`: Path to managed API (if omitted, a search of standard paths is performed).
+
+`-IgnoreSSLCertificate`: If set, invalid SSL certificates will be ignored and the connection made regardless.  Use with care, required for self-signed certificates.
+
+`-AllowInsecureRedirection`: If set, insecure redirection will be allowed during AutoDiscover.
+
+`-LogFile`: Logs script activity to the specified file.
+
+`-VerboseLogFile`: Logs verbose information to the specified file.
+
+`-DebugLogFile`: Logs debug information to the specified file.
+
+`-FastFileLogging`: If set, an optimised log file creator is used that should be signficantly faster (but may leave file lock applied if script is cancelled).
+
+`-TraceFile`: Write all EWS traffic (requests/responses/headers) to the specified file.
+
+`-BatchSize`: Batch size (number of items batched into one EWS request) - this will be decreased if throttling is detected.
