@@ -1,0 +1,70 @@
+# Summary
+
+[Update-FolderItems.ps1](https://github.com/David-Barrett-MS/PowerShell-EWS-Scripts/blob/master/Legacy/Update-FolderItems.ps1) is a PowerShell script that uses EWS (requires the EWS Managed API) to update items within a mailbox.  It can be used for multiple folders, and automated against multiple mailboxes.  The script handles throttling and so works against large Office 365 mailboxes.
+
+## Examples
+
+`.\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Contacts" -Office365 -Credential (Get-Credential)` -DeleteContactPhoto
+
+The above will remove any contact photos from items in the Contacts folder of the mailbox.
+
+
+## Parameters
+
+`-Mailbox`: Specifies the source mailbox (from which items will be moved/copied).
+
+`-Archive`: When specified, the archive mailbox will be accessed (instead of the main mailbox).
+
+`-PublicFolders`: If this switch is present, folder path is required and the path points to a public folder.
+
+`-FolderPath`: Folder to search - if omitted, the mailbox message root folder is assumed.
+
+`-ProcessSubfolders`: When specified, subfolders will also be processed.
+
+`-AddItemProperties`: Adds the given property(ies) to the item(s) (must be supplied as hash table @{}).
+
+`-DeleteItemProperties`: Deletes the given property(ies) from the item(s).
+
+`-MarkAsRead`: Marks the item(s) as read.
+
+`-MarkAsUnread`: Marks the item(s) as unread.
+
+`-MatchContactAddresses`: Actions will only apply to contact objects that have the given SMTP address as their email address.  Supports multiple SMTP addresses passed as an array.
+
+`-DeleteContactPhoto`: If any matching contact object contains a contact photo, the photo is deleted.
+
+`-Delete`: Deletes the item(s).
+
+`-SearchFilter`: If specified, only items that match the given AQS filter will be moved (see [https://msdn.microsoft.com/EN-US/library/dn579420(v=exchg.150).aspx](https://docs.microsoft.com/en-us/exchange/client-developer/exchange-web-services/how-to-perform-an-aqs-search-by-using-ews-in-exchange)).
+
+`-PropertiesMustExist`: If specified, only items that have values in the given properties will be updated.
+
+`-PropertiesMustMatch`: If specified, only items that match the given values in the given properties will be updated.  Properties must be supplied as a Dictionary @{""propId"" = ""value""}".
+
+`-Credential`: Credentials used to authenticate with EWS (provided as `PSCredential`).
+
+`-OAuth`: when specified, will use OAuth to access the mailbox (required for MFA enabled accounts) - this requires the ADAL dlls to be available.
+
+`-OAuthClientId`: The application Id as registered in Azure AD.  If not specified, a global registration will be used that supports delegated access only.
+
+`-OAuthRedirectUri`: The redirect Uri of the Azure registered application.
+
+`-Impersonate`: If set, ApplicationImpersonation is used to access the mailbox(es).
+
+`-EwsUrl`: EWS Url (if omitted, and -Office365 not specified, then autodiscover is used).
+
+`-Office365`: If set, requests are directed to Office 365 endpoint (overrides -EwsUrl).
+
+`-ForceTLS12`: If specified, only TLS 1.2 connections will be negotiated.
+
+`-EWSManagedApiPath`: Path to managed API (if omitted, a search of standard paths is performed).
+
+`-IgnoreSSLCertificate`: If set, invalid SSL certificates will be ignored and the connection made regardless.  Use with care, required for self-signed certificates.
+
+`-AllowInsecureRedirection`: If set, insecure redirection will be allowed during AutoDiscover.
+
+`-LogFile`: Logs script activity to the specified file.
+
+`-TraceFile`: Write all EWS traffic (requests/responses/headers) to the specified file.
+
+`-WhatIf`: If set, no changes will be made to the target mailbox (but actions that would be taken will be logged).
