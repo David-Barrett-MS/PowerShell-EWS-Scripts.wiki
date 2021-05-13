@@ -13,7 +13,7 @@ The above will move all items from the primary mailbox Inbox to the archive mail
 The above will move all items from the primary mailbox Inbox to the archive mailbox Inbox for the specified mailbox.  Subfolders will be processed and folders created as necessary.
 
 ## Example 3
-`.\Merge-MailboxFolder.ps1 -SourceMailbox mailbox@domain.com -TargetArchive -MergeFolderList @{"WellKnownFolderName.Inbox"= "Inbox"; "WellKnownFolderName.SentItems"= "WellKnownFolderName.SentItems"} -ProcessSubfolders -CreateTargetFolder -Office365 -Credential (Get-Credential)`
+`.\Merge-MailboxFolder.ps1 -SourceMailbox mailbox@domain.com -TargetArchive -MergeFolderList @{"WellKnownFolderName.Inbox"= "Inbox"; "WellKnownFolderName.SentItems"= "SentItems"} -ProcessSubfolders -CreateTargetFolder -Office365 -Credential (Get-Credential)`
 
 The above will move all items from the primary mailbox Inbox and Sent Items folders to the same folder in the archive mailbox.  Subfolders will be processed and folders created as necessary.
 
