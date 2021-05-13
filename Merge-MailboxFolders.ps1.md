@@ -17,6 +17,12 @@ The above will move all items from the primary mailbox Inbox to the archive mail
 
 The above will move all items from the primary mailbox Inbox and Sent Items folders to the same folder in the archive mailbox.  Subfolders will be processed and folders created as necessary.
 
+## Example 4
+`.\Merge-MailboxFolder.ps1 -SourceMailbox mailbox@domain.com -SourceArchive -MergeFolderList @{"WellKnownFolderName.Inbox"= "Inbox"; "WellKnownFolderName.SentItems"= "Sent Items"} -ExcludeFolderList @("\Inbox\2018","\Inbox\2019") -ProcessSubfolders -CreateTargetFolder -Office365 -OAuth`
+
+The above will move all items from the Inbox and Sent Items folders located in the user's archive mailbox back to the primary mailbox Inbox and Sent Items.  It excludes two Inbox folders.  Subfolders will be processed and folders created in the primary mailbox as necessary.  OAuth is used to log on to the mailbox (which will show an auth prompt to the user - note that the Microsoft.IdentityModel.Clients.ActiveDirectory.dll library needs to be available for OAuth to work).
+
+
 # Parameters
 
 `-SourceMailbox`: Specifies the source mailbox (from which items will be moved/copied).
