@@ -3,17 +3,17 @@
 [Merge-MailboxFolders.ps1](https://github.com/David-Barrett-MS/PowerShell-EWS-Scripts/blob/master/Legacy/Merge-MailboxFolder.ps1) is a PowerShell script that uses EWS (requires the EWS Managed API) to merge folders within a mailbox.  It can be used for multiple folders, and automated against multiple mailboxes.  The script handles throttling and so works against large Office 365 mailboxes.
 
 ## Example 1
-`.\Merge-MailboxFolder.ps1 -SourceMailbox mailbox@domain.com -TargetArchive -MergeFolderList @{"WellKnownFolderName.Inbox"= "WellKnownFolderName.Inbox"}  -Office365 -Credential (Get-Credential)`
+`.\Merge-MailboxFolder.ps1 -SourceMailbox mailbox@domain.com -TargetArchive -MergeFolderList @{"WellKnownFolderName.Inbox"= "Inbox"}  -Office365 -Credential (Get-Credential)`
 
 The above will move all items from the primary mailbox Inbox to the archive mailbox Inbox for the specified mailbox.  Only the Inbox will be processed.
 
 ## Example 2
-`.\Merge-MailboxFolder.ps1 -SourceMailbox mailbox@domain.com -TargetArchive -MergeFolderList @{"WellKnownFolderName.Inbox"= "WellKnownFolderName.Inbox"} -ProcessSubfolders -CreateTargetFolder -Office365 -Credential (Get-Credential)`
+`.\Merge-MailboxFolder.ps1 -SourceMailbox mailbox@domain.com -TargetArchive -MergeFolderList @{"WellKnownFolderName.Inbox"= "Inbox"} -ProcessSubfolders -CreateTargetFolder -Office365 -Credential (Get-Credential)`
 
 The above will move all items from the primary mailbox Inbox to the archive mailbox Inbox for the specified mailbox.  Subfolders will be processed and folders created as necessary.
 
 ## Example 3
-`.\Merge-MailboxFolder.ps1 -SourceMailbox mailbox@domain.com -TargetArchive -MergeFolderList @{"WellKnownFolderName.Inbox"= "WellKnownFolderName.Inbox"; "WellKnownFolderName.SentItems"= "WellKnownFolderName.SentItems"} -ProcessSubfolders -CreateTargetFolder -Office365 -Credential (Get-Credential)`
+`.\Merge-MailboxFolder.ps1 -SourceMailbox mailbox@domain.com -TargetArchive -MergeFolderList @{"WellKnownFolderName.Inbox"= "Inbox"; "WellKnownFolderName.SentItems"= "WellKnownFolderName.SentItems"} -ProcessSubfolders -CreateTargetFolder -Office365 -Credential (Get-Credential)`
 
 The above will move all items from the primary mailbox Inbox and Sent Items folders to the same folder in the archive mailbox.  Subfolders will be processed and folders created as necessary.
 
