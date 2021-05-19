@@ -4,7 +4,7 @@
 
 ## Examples
 
-`.\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Contacts" -Office365 -Credential (Get-Credential)` -DeleteContactPhoto
+`.\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Contacts" -Office365 -Credential (Get-Credential) -DeleteContactPhoto`
 
 The above will remove any contact photos from items in the Contacts folder of the mailbox.
 
