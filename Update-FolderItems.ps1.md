@@ -2,12 +2,16 @@
 
 [Update-FolderItems.ps1](https://github.com/David-Barrett-MS/PowerShell-EWS-Scripts/blob/master/Legacy/Update-FolderItems.ps1) is a PowerShell script that uses EWS (requires the EWS Managed API) to update items within a mailbox.  It can be used for multiple folders, and automated against multiple mailboxes.  The script handles throttling and so works against large Office 365 mailboxes.
 
-## Examples
+## Example 1
 
 `.\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Contacts" -Office365 -Credential (Get-Credential) -DeleteContactPhoto`
 
 The above will remove any contact photos from items in the Contacts folder of the mailbox.
 
+## Example 2
+`.\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Inbox" -Office365 -Credential (Get-Credential) -PropertiesMustMatch @{"0x00360003" = 2} -AddItemProperties @{"0x00360003" = 0; "0x002B000b" = $false } -WhatIf`
+
+The above will search for any items that have PR_SENSITIVITY (MAPI property 0x0036003) set to a value of 2, and for those items it will set PR_SENSITIVITY to 0 and PR_RECIPIENT_REASSIGNMENT_PROHIBITED (MAPI property 0x002B00B) to false.  In this case, as -WhatIf is specified, no changes will be written - run without -WhatIf to make changes.
 
 ## Parameters
 
