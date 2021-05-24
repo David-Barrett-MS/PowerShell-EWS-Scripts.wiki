@@ -6,6 +6,11 @@ The scripts in the Legacy folder are self-contained.  They will receive minimal 
 
 **All scripts are provided as samples only.**  It is up to the user to validate that they work, and to take any necessary precautions before running (e.g. backing up a mailbox).  Some of the scripts are potentially highly destructive (depending upon the parameters passed in).
 
+### [Create-MailboxBatches.ps1](https://github.com/David-Barrett-MS/PowerShell-EWS-Scripts/wiki/Create-MailboxBatches.ps1)
+This script can be used to create lists of mailboxes, each list containing a specific number of mailboxes.
 
 ### [Merge-MailboxFolders.ps1](https://github.com/David-Barrett-MS/PowerShell-EWS-Scripts/wiki/Merge-MailboxFolders.ps1)
 This script can be used to bulk move/copy items between folders.  It can also be used to move items to and from the archive mailbox, and in some cases between mailboxes (this depends on access permissions and also the locations of the mailboxes - it can't transfer between tenants, for example).
+
+### [Update-FolderItems.ps1](https://github.com/David-Barrett-MS/PowerShell-EWS-Scripts/wiki/Update-FolderItems.ps1)
+This script can be used to bulk update items in a mailbox, including custom (MAPI) properties.  It can filter on custom MAPI properties also.
