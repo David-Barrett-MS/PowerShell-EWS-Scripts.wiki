@@ -10,7 +10,7 @@ The above will create text files containing lists of mailboxes in the path c:\te
 
 # Parameters
 
-`-Credentials`: Credentials used to authenticate with Exchange PowerShell (provided as `PSCredential`).
+`-Credential`: Credentials used to authenticate with Exchange PowerShell (provided as `PSCredential`).
 
 `-PowerShellUrl`: Exchange PowerShell Url (default is Office 365 Url: https://ps.outlook.com/powershell/).
 
