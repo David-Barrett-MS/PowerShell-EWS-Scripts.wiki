@@ -13,7 +13,7 @@ The manual process to register an application is described here: [Register your 
 The script can automate this process so long as you have the correct permissions in the tenant.  From a PowerShell console, run the following:
 `.\Test-ManagementActivityAPI.ps1 -RegisterAzureApplication -AzureApplicationName "ManagementAPITest" `
 
-When you run the above, the script will install any PowerShell modules required for the registration (you will be prompted).
+When you run the above, the script will install any PowerShell modules required for the registration (you will be prompted) - AzureAD and any dependencies are required.
 
 Note that by default, the application is registered with all known permissions (so that it can retrieve all reports).  To only enable specific permissions, you can use the `-AzureApplicationRequiredPermissions` parameter to specify.
 
