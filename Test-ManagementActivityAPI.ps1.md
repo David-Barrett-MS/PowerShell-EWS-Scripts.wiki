@@ -1,6 +1,6 @@
 # Summary
 
-[Test-ManagementActivityAPI.ps1](https://github.com/David-Barrett-MS/PowerShell-EWS-Scripts/blob/master/Legacy/Test-ManagementActivityAPI.ps1) is a PowerShell script that can demonstrates how to connect to and interact with the [Office 365 Management API](https://docs.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-reference).
+[Test-ManagementActivityAPI.ps1](https://github.com/David-Barrett-MS/PowerShell-EWS-Scripts/blob/master/Legacy/Test-ManagementActivityAPI.ps1) is a PowerShell script that demonstrates how to connect to and interact with the [Office 365 Management API](https://docs.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-reference).
 
 # Test Process
 
