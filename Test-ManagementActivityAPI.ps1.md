@@ -19,8 +19,8 @@ Note that by default, the application is registered with all known permissions (
 
 On successful registration, you will be shown the Tenant Id, application secret key and Azure Application Id.  Make a note of all of these as they are what are needed for further access to the management API.
 
-**IMPORTANT**
-Once the application is registered, you will need to consent to the permissions.  The script doesn't do this part automatically - a global administrator must log into the Azure Portal and grant consent for the new application registration.  If consent isn't granted, all the following steps will fail (with a permission error).
+**IMPORTANT:
+Once the application is registered, you will need to consent to the permissions.  The script doesn't do this part automatically - a global administrator must log into the Azure Portal and grant consent for the new application registration.  If consent isn't granted, all the following steps will fail (with a permission error).**
 
 ## Start the subscription
 
