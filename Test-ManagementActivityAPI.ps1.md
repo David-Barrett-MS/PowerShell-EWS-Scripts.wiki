@@ -2,6 +2,45 @@
 
 [Test-ManagementActivityAPI.ps1](https://github.com/David-Barrett-MS/PowerShell-EWS-Scripts/blob/master/Legacy/Test-ManagementActivityAPI.ps1) is a PowerShell script that can demonstrates how to connect to and interact with the [Office 365 Management API](https://docs.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-reference).
 
+# Test Process
+
+The following procedure describes the full process for registering an application, enabling a subscription, and then downloading the data from that subscription (which for a new subscription will only be available 24 hours after creation).
+
+## Register the application in Azure AD
+
+The manual process to register an application is described here: [Register your application in Azure AD](https://docs.microsoft.com/en-us/office/office-365-management-api/get-started-with-office-365-management-apis#register-your-application-in-azure-ad)
+
+The script can automate this process so long as you have the correct permissions in the tenant.  From a PowerShell console, run the following:
+`.\Test-ManagementActivityAPI.ps1 -RegisterAzureApplication -AzureApplicationName "ManagementAPITest" `
+
+When you run the above, the script will install any PowerShell modules required for the registration (you will be prompted).
+
+Note that by default, the application is registered with all known permissions (so that it can retrieve all reports).  To only enable specific permissions, you can use the `-AzureApplicationRequiredPermissions` parameter to specify.
+
+On successful registration, you will be shown the Tenant Id, application secret key and Azure Application Id.  Make a note of all of these as they are what are needed for further access to the management API.
+
+**IMPORTANT**
+Once the application is registered, you will need to consent to the permissions.  The script doesn't do this part automatically - a global administrator must log into the Azure Portal and grant consent for the new application registration.  If consent isn't granted, all the following steps will fail (with a permission error).
+
+## Start the subscription
+
+To start collecting data, the subscription must be started:
+`.\Test-ManagementActivityAPI.ps1 -Start -AppId "AppId" -TenantId "TenantId" -AppSecretKey "SecretKey" `
+
+AppId, TenantId and SecretKey in the above are those from the application registration in the first step.  The above will enable the subscription for all known content types (to specify just one content type, you can use the `-ContentType` parameter).
+
+Assuming no errors are displayed during this step, the subscription will now be active and start collecting audit data.  Note that this can take up to 24 hours, so the next steps should not be run until at least 24 hours have passed.
+
+## Retrieve audit data
+
+To test audit data retrieval (after at least 24 hours have passed since starting the subscription):
+`.\Test-ManagementActivityAPI.ps1 -RetrieveContent -SaveContentPath "c:\temp\auditdata" -AppId "AppId" -TenantId "TenantId" -AppSecretKey "SecretKey" `
+
+The above will list all content blobs that have become available in the previous 24 hours and then download and save them to the given path.  If data is downloaded and saved without error, then this final step confirms that the subscription is working properly.
+
+
+# Script Documentation
+
 ## [Start a subscription](https://docs.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-reference#start-a-subscription)
 `.\Test-ManagementActivityAPI.ps1 -Start -AppId "AppId" -TenantId "TenantId" -AppSecretKey "SecretKey" `
 
