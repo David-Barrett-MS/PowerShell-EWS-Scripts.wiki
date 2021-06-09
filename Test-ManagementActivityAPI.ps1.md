@@ -11,6 +11,7 @@ The following procedure describes the full process for registering an applicatio
 The manual process to register an application is described here: [Register your application in Azure AD](https://docs.microsoft.com/en-us/office/office-365-management-api/get-started-with-office-365-management-apis#register-your-application-in-azure-ad)
 
 The script can automate this process so long as you have the correct permissions in the tenant.  From a PowerShell console, run the following:
+
 `.\Test-ManagementActivityAPI.ps1 -RegisterAzureApplication -AzureApplicationName "ManagementAPITest" `
 
 When you run the above, the script will install any PowerShell modules required for the registration (you will be prompted) - AzureAD and any dependencies are required.
