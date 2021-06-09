@@ -15,6 +15,7 @@ The above will search for any items that have PR_SENSITIVITY (MAPI property 0x00
 
 ## Example 3
 `$items = .\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Inbox" -Office365 -Credential (Get-Credential) -PropertiesMustExist @("0x30190102" ) -ListMatches
+
 $items.Subject`
 
 The above will search for any items that have a retention policy applied (they have PR_POLICY_TAG present) and then output the subject of those items.  The `$items` variable in this case captures all matching items, so you can also query other properties e.g. `$items.Id`.
