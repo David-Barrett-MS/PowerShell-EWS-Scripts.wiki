@@ -13,6 +13,13 @@ The above will remove any contact photos from items in the Contacts folder of th
 
 The above will search for any items that have PR_SENSITIVITY (MAPI property 0x0036003) set to a value of 2, and for those items it will set PR_SENSITIVITY to 0 and PR_RECIPIENT_REASSIGNMENT_PROHIBITED (MAPI property 0x002B00B) to false.  In this case, as -WhatIf is specified, no changes will be written - run without -WhatIf to make changes.
 
+## Example 3
+`$items = .\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Inbox" -Office365 -Credential (Get-Credential) -PropertiesMustExist @("0x30190102" ) -ListMatches
+$items.Subject`
+
+The above will search for any items that have a retention policy applied (they have PR_POLICY_TAG present) and then output the subject of those items.  The `$items` variable in this case captures all matching items, so you can also query other properties e.g. `$items.Id`.
+
+
 ## Parameters
 
 `-Mailbox`: Specifies the source mailbox (from which items will be moved/copied).
@@ -44,6 +51,8 @@ The above will search for any items that have PR_SENSITIVITY (MAPI property 0x00
 `-PropertiesMustExist`: If specified, only items that have values in the given properties will be updated.
 
 `-PropertiesMustMatch`: If specified, only items that match the given values in the given properties will be updated.  Properties must be supplied as a Dictionary @{""propId"" = ""value""}".
+
+`-ListMatches`: Outputs any matching items (can be collected for further processing).
 
 `-Credential`: Credentials used to authenticate with EWS (provided as `PSCredential`).
 
