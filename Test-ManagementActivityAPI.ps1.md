@@ -26,6 +26,7 @@ Once the application is registered, you will need to consent to the permissions.
 ## Start the subscription
 
 To start collecting data, the subscription must be started:
+
 `.\Test-ManagementActivityAPI.ps1 -Start -AppId "AppId" -TenantId "TenantId" -AppSecretKey "SecretKey" `
 
 AppId, TenantId and SecretKey in the above are those from the application registration in the first step.  The above will enable the subscription for all known content types (to specify just one content type, you can use the `-ContentType` parameter).
@@ -35,6 +36,7 @@ Assuming no errors are displayed during this step, the subscription will now be 
 ## Retrieve audit data
 
 To test audit data retrieval (after at least 24 hours have passed since starting the subscription):
+
 `.\Test-ManagementActivityAPI.ps1 -RetrieveContent -SaveContentPath "c:\temp\auditdata" -AppId "AppId" -TenantId "TenantId" -AppSecretKey "SecretKey" `
 
 The above will list all content blobs that have become available in the previous 24 hours and then download and save them to the given path.  If data is downloaded and saved without error, then this final step confirms that the subscription is working properly.
