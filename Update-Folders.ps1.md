@@ -4,10 +4,9 @@
 
 ## Example 1
 
-`.\Update-Folders.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Root" -ProcessSubfolders -ExcludedFolderPaths ("\ApplicationDataRoot", "\GraphStore", "\ExchangeSyncData", "\Recoverable Items", "\Top of Information Store\Contacts") -Office365 -Credential (Get-Credential) -CreatedAfter  ([DateTime]::Now.AddDays(-1)) -Purge -HardPurge -Delete -Impersonate -TraceFile "C:\Temp\trace.log"`
+`.\Update-Folders.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Root" -ProcessSubfolders -ExcludedFolderPaths ("\ApplicationDataRoot", "\GraphStore", "\ExchangeSyncData", "\Recoverable Items", "\Top of Information Store\Contacts") -Office365 -Credential (Get-Credential) -CreatedAfter  ([DateTime]::Now.AddDays(-1)) -Purge -HardPurge -Delete -Impersonate -WhatIf`
 
-The above will remove any folders found within the entire mailbox (starting from root) that were created within the last day.  It excludes some system folders (more could/should be excluded, but I haven't gone through them in detail).  The authenticating account used had ApplicationImpersonation rights to the mailbox being accessed.
-
+The above will remove any folders found within the entire mailbox (starting from root) that were created within the last day.  It excludes some system folders (more could/should be excluded, but I haven't gone through them in detail).  The authenticating account used had ApplicationImpersonation rights to the mailbox being accessed.  Note that the -WhatIf parameter prevents any actions actually being applied to the mailbox (but any folders that would be deleted/purged will be logged).
 
 ## Parameters
 
