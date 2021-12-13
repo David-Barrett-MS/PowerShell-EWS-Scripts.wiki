@@ -25,7 +25,14 @@ The above will move all items from the primary mailbox Inbox and Sent Items fold
 ## Example 5
 `.\Merge-MailboxFolder.ps1 -SourceMailbox mailbox@domain.com -SourceArchive -MergeFolderList @{"WellKnownFolderName.Inbox"= "Inbox"; "WellKnownFolderName.SentItems"= "Sent Items"} -ExcludeFolderList @("\Inbox\2018","\Inbox\2019") -ProcessSubfolders -CreateTargetFolder -Office365 -OAuth`
 
-The above will move all items from the Inbox and Sent Items folders located in the user's archive mailbox back to the primary mailbox Inbox and Sent Items.  It excludes two Inbox folders.  Subfolders will be processed and folders created in the primary mailbox as necessary.  OAuth is used to log on to the mailbox (which will show an auth prompt to the user - note that the Microsoft.IdentityModel.Clients.ActiveDirectory.dll library needs to be available for OAuth to work).
+The above will move all items from the Inbox and Sent Items folders located in the user's archive mailbox back to the primary mailbox Inbox and Sent Items.  It excludes two Inbox folders.  Subfolders will be processed and folders created in the primary mailbox as necessary.
+OAuth is used to log on to the mailbox (which will show an auth prompt to the user).  Note that ApplicationImpersonation permissions will not work for this scenario (i.e. even if the authenticating user has impersonation rights to other mailboxes, they will not be able to access them using those rights as the application is already impersonating the user).
+
+## Example 6
+`.\Merge-MailboxFolder.ps1 -SourceMailbox mailbox@domain.com -SourceArchive -MergeFolderList @{"WellKnownFolderName.Inbox"= "Inbox"; "WellKnownFolderName.SentItems"= "Sent Items"} -ExcludeFolderList @("\Inbox\2018","\Inbox\2019") -ProcessSubfolders -CreateTargetFolder -Office365 -OAuth -OAuthClientId "8e4e9630-3722-4a57-9b75-412e05410ef7" -OAuthTenantId "fc69f6a8-90cd-4047-977d-0c768925b8ec" -OAuthCertificate ( Get-Item Cert:\CurrentUser\My\50B510B4AE120D9B0EE3F059B6DD494469CD6D3B)  -Impersonate`
+
+The above will move all items from the Inbox and Sent Items folders located in the user's archive mailbox back to the primary mailbox Inbox and Sent Items.  It excludes two Inbox folders.  Subfolders will be processed and folders created in the primary mailbox as necessary.
+OAuth is used to log-on to the mailbox, and it uses the specified application which has been registered in the specified tenant (this would be a registration in the tenant in which the script needs to run, with full_access_as_app permissions granted/consented).  Certificate authentication is used, and the certificate is retrieved from the user's personal certificate store.
 
 
 # Parameters
@@ -84,11 +91,15 @@ The above will move all items from the Inbox and Sent Items folders located in t
 
 `-OAuth`: when specified, will use OAuth to access the mailbox (required for MFA enabled accounts) - this requires the ADAL dlls to be available.
 
-`-OAuthClientId`: The application Id as registered in Azure AD.  If not specified, a global registration will be used that supports delegated access only.
+`-OAuthClientId`: The application Id as registered in Azure AD.  If not specified, a global registration will be used that supports delegated access only (and will need consent to be able to access mailboxes).
 
 `-OAuthTenantId`: The tenant Id in which the application is registered.  If missing, application is assumed to be multi-tenant and the common log-in URL will be used.
 
-`-OAuthRedirectUri`: The redirect Uri of the Azure registered application.
+`-OAuthRedirectUri`: The redirect Uri of the Azure registered application (defaults to http://localhost/code).
+
+`-OAuthSecretKey`: Secret key to be used when obtaining access token.  If this is specified, then application permissions are requested and no user log-on will be required.
+
+`-OAuthCertificate`: The OAuth certificate to be used when obtaining access token.  Application permissions are requested in this scenario.  You can obtain a certificate from your own certificate store using the thumbprint: Get-Item Cert:\CurrentUser\My\50B510B4AE120D9B0EE3F059B6DD494469CD6D3B.
 
 `-Impersonate`: If set, ApplicationImpersonation is used to access the mailbox(es).
 
