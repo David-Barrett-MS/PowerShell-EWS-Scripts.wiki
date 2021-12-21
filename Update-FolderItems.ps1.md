@@ -11,7 +11,7 @@ The above will remove any contact photos from items in the Contacts folder of th
 ## Example 2
 `.\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Inbox" -Office365 -Credential (Get-Credential) -PropertiesMustMatch @{"0x00360003" = 2} -AddItemProperties @{"0x00360003" = 0; "0x002B000b" = $false } -WhatIf`
 
-The above will search for any items that have PR_SENSITIVITY (MAPI property 0x0036003) set to a value of 2, and for those items it will set PR_SENSITIVITY to 0 and PR_RECIPIENT_REASSIGNMENT_PROHIBITED (MAPI property 0x002B00B) to false.  In this case, as -WhatIf is specified, no changes will be written - run without -WhatIf to make changes.
+The above will search for any items that have PR_SENSITIVITY (MAPI property 0x0036003) set to a value of 2, and for those items it will set PR_SENSITIVITY to 0 and PR_RECIPIENT_REASSIGNMENT_PROHIBITED (MAPI property 0x002B00B) to false.  In this case, as `-WhatIf` is specified, no changes will be written - run without `-WhatIf` to make changes.
 
 ## Example 3
 `$items = .\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Inbox" -Office365 -Credential (Get-Credential) -PropertiesMustExist @("0x30190102" ) -ListMatches`
@@ -24,6 +24,11 @@ The above will search for any items that have a retention policy applied (they h
 `.\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Root" -AssociatedItems -Office365 -Credential (Get-Credential) -PropertiesMustMatch @{"0x001A001F" = "IPM.Configuration.OWA.AutocompleteCache"} -Delete`
 
 The above will delete the AutoComplete cache message from a mailbox (which will remove the Outlook email address cache).
+
+## Example 5
+`.\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Inbox" -Office365 -Credential $c -RecipientsNotFromDomains @("domain1.co.uk", "domain2.com", "domain3.com") -Delete -WhatIf`
+
+The above will delete (if `-WhatIf` is removed) any message that has a recipient that is NOT included in the list of domains.
 
 ## Parameters
 
@@ -51,7 +56,11 @@ The above will delete the AutoComplete cache message from a mailbox (which will 
 
 `-Delete`: Deletes the item(s).
 
-`-SearchFilter`: If specified, only items that match the given AQS filter will be moved (see [https://msdn.microsoft.com/EN-US/library/dn579420(v=exchg.150).aspx](https://docs.microsoft.com/en-us/exchange/client-developer/exchange-web-services/how-to-perform-an-aqs-search-by-using-ews-in-exchange)).
+`-SearchFilter`: If specified, only items that match the given AQS filter will be moved (see [https://docs.microsoft.com/en-us/exchange/client-developer/exchange-web-services/how-to-perform-an-aqs-search-by-using-ews-in-exchange](https://docs.microsoft.com/en-us/exchange/client-developer/exchange-web-services/how-to-perform-an-aqs-search-by-using-ews-in-exchange)).
+
+`-RecipientsNotFromDomains`: If specified, only items that have recipients not from the listed domains will be matched.
+
+`-RecipientsFromDomains`: If specified, only items that have recipients from the listed domains will be matched.
 
 `-PropertiesMustExist`: If specified, only items that have values in the given properties will be updated.
 
