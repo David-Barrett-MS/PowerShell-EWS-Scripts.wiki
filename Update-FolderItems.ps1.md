@@ -20,6 +20,10 @@ The above will search for any items that have PR_SENSITIVITY (MAPI property 0x00
 
 The above will search for any items that have a retention policy applied (they have PR_POLICY_TAG present) and then output the subject of those items.  The `$items` variable in this case captures all matching items, so you can also query other properties e.g. `$items.Id`.
 
+## Example 4
+`.\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Root" -AssociatedItems -Office365 -Credential (Get-Credential) -PropertiesMustMatch @{"0x001A001F" = "IPM.Configuration.OWA.AutocompleteCache"} -Delete`
+
+The above will delete the AutoComplete cache message from a mailbox (which will remove the Outlook email address cache).
 
 ## Parameters
 
