@@ -37,7 +37,7 @@ The above will delete (if `-WhatIf` is removed) any message that has a recipient
 
 The above will retrieve all messages that have recipients who are NOT from the listed domains.  The list of matching messages is stored in `$items`, which is then used to show a list of all the subject of the messages.  OAuth is used to log on (works with MFA) - the tenant Id must be specified, and the script will require consent.
 
-## Parameters
+# Parameters
 
 `-Mailbox`: Specifies the source mailbox (from which items will be moved/copied).
 
