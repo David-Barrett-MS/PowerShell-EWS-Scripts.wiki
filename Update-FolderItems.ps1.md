@@ -30,6 +30,12 @@ The above will delete the AutoComplete cache message from a mailbox (which will 
 
 The above will delete (if `-WhatIf` is removed) any message that has a recipient that is NOT included in the list of domains.
 
+## Example 6
+`$items = .\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.MsgFolderRoot" -ProcessSubfolders -Office365 -OAuth -OAuthTenantId "tenant GUID" -RecipientsNotFromDomains @("domain1.co.uk", "domain2.com", "domain3.com") -ListMatches`
+`$items | select subject | ft`
+
+The above will retrieve all messages that have recipients who are NOT from the listed domains.  The list of matching messages is stored in `$items`, which is then used to show a list of all the subject of the messages.  OAuth is used to log on (works with MFA) - the tenant Id must be specified, and the script will require consent.
+
 ## Parameters
 
 `-Mailbox`: Specifies the source mailbox (from which items will be moved/copied).
@@ -56,6 +62,8 @@ The above will delete (if `-WhatIf` is removed) any message that has a recipient
 
 `-Delete`: Deletes the item(s).
 
+`-HardDelete`: When used with -Delete (has no effect otherwise), forces a hard delete of the item(s).
+
 `-SearchFilter`: If specified, only items that match the given AQS filter will be moved (see [https://docs.microsoft.com/en-us/exchange/client-developer/exchange-web-services/how-to-perform-an-aqs-search-by-using-ews-in-exchange](https://docs.microsoft.com/en-us/exchange/client-developer/exchange-web-services/how-to-perform-an-aqs-search-by-using-ews-in-exchange)).
 
 `-RecipientsNotFromDomains`: If specified, only items that have recipients not from the listed domains will be matched.
@@ -72,9 +80,15 @@ The above will delete (if `-WhatIf` is removed) any message that has a recipient
 
 `-OAuth`: when specified, will use OAuth to access the mailbox (required for MFA enabled accounts) - this requires the ADAL dlls to be available.
 
-`-OAuthClientId`: The application Id as registered in Azure AD.  If not specified, a global registration will be used that supports delegated access only.
+`-OAuthClientId`: The application Id as registered in Azure AD.  If not specified, a global registration will be used that supports delegated access only (and will need consent to be able to access mailboxes).
 
-`-OAuthRedirectUri`: The redirect Uri of the Azure registered application.
+`-OAuthTenantId`: The tenant Id in which the application is registered.  If missing, application is assumed to be multi-tenant and the common log-in URL will be used.
+
+`-OAuthRedirectUri`: The redirect Uri of the Azure registered application (defaults to http://localhost/code).
+
+`-OAuthSecretKey`: Secret key to be used when obtaining access token.  If this is specified, then application permissions are requested and no user log-on will be required.
+
+`-OAuthCertificate`: The OAuth certificate to be used when obtaining access token.  Application permissions are requested in this scenario.  You can obtain a certificate from your own certificate store using the thumbprint: Get-Item Cert:\CurrentUser\My\50B510B4AE120D9B0EE3F059B6DD494469CD6D3B.
 
 `-Impersonate`: If set, ApplicationImpersonation is used to access the mailbox(es).
 
