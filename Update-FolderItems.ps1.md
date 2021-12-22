@@ -32,6 +32,7 @@ The above will delete (if `-WhatIf` is removed) any message that has a recipient
 
 ## Example 6
 `$items = .\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.MsgFolderRoot" -ProcessSubfolders -Office365 -OAuth -OAuthTenantId "tenant GUID" -RecipientsNotFromDomains @("domain1.co.uk", "domain2.com", "domain3.com") -ListMatches`
+
 `$items | select subject | ft`
 
 The above will retrieve all messages that have recipients who are NOT from the listed domains.  The list of matching messages is stored in `$items`, which is then used to show a list of all the subject of the messages.  OAuth is used to log on (works with MFA) - the tenant Id must be specified, and the script will require consent.
