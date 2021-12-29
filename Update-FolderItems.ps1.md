@@ -71,6 +71,12 @@ The above will retrieve all messages (it searches the whole mailbox) that have r
 
 `-RecipientsFromDomains`: If specified, only items that have recipients from the listed domains will be matched.
 
+`-RecipientsNotFromAddresses`: If specified, only items that have recipients not from the listed addresses will be matched.
+
+`-CreatedAfter`: Only processes items created after this date.
+
+`-CreatedBefore`: Only processes items created before this date.
+
 `-PropertiesMustExist`: If specified, only items that have values in the given properties will be updated.
 
 `-PropertiesMustMatch`: If specified, only items that match the given values in the given properties will be updated.  Properties must be supplied as a Dictionary @{""propId"" = ""value""}".
