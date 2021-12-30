@@ -81,7 +81,7 @@ The above will retrieve all messages (it searches the whole mailbox) that have r
 
 `-PropertiesMustExist`: If specified, only items that have values in the given properties will be updated.
 
-`-PropertiesMustMatch`: If specified, only items that match the given values in the given properties will be updated.  Properties must be supplied as a Dictionary `@{""propId"" = ""value""}`.
+`-PropertiesMustMatch`: If specified, only items that match the given values in the given properties will be updated.  Properties must be supplied as a Dictionary `@{"propId" = "value"}`.
 
 `-ListMatches`: Outputs any matching items (can be collected for further processing).
 
