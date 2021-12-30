@@ -93,11 +93,11 @@ The above will retrieve all messages (it searches the whole mailbox) that have r
 
 `-OAuthTenantId`: The tenant Id in which the application is registered.  If missing, application is assumed to be multi-tenant and the common log-in URL will be used.
 
-`-OAuthRedirectUri`: The redirect Uri of the Azure registered application (defaults to http://localhost/code).
+`-OAuthRedirectUri`: The redirect Uri of the Azure registered application (defaults to `http://localhost/code`).
 
 `-OAuthSecretKey`: Secret key to be used when obtaining access token.  If this is specified, then application permissions are requested and no user log-on will be required.
 
-`-OAuthCertificate`: The OAuth certificate to be used when obtaining access token.  Application permissions are requested in this scenario.  You can obtain a certificate from your own certificate store using the thumbprint: Get-Item Cert:\CurrentUser\My\50B510B4AE120D9B0EE3F059B6DD494469CD6D3B.
+`-OAuthCertificate`: The OAuth certificate to be used when obtaining access token.  Application permissions are requested in this scenario.  You can obtain a certificate from your own certificate store using the thumbprint: `Get-Item Cert:\CurrentUser\My\50B510B4AE120D9B0EE3F059B6DD494469CD6D3B`.
 
 `-Impersonate`: If set, ApplicationImpersonation is used to access the mailbox(es).
 
