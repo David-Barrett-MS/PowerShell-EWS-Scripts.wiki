@@ -75,6 +75,12 @@ The above will retrieve all messages (it searches the whole mailbox) that have r
 
 `-ExcludeCCRecipients`: If specified, CC recipients will not be checked for domain or email address matches.
 
+`-SenderNotFromDomains`: If specified, only items where the sender is not from one of the listed domains will be matched.
+
+`-SenderFromDomains`: If specified, only items where the sender is from one of the listed domains will be matched.
+
+`-SenderNotFromAddresses`: If specified, only items where the sender is not from one of the listed addresses will be matched.
+
 `-CreatedAfter`: Only processes items created after this date.
 
 `-CreatedBefore`: Only processes items created before this date.
