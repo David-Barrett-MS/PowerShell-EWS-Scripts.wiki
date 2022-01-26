@@ -69,6 +69,8 @@ The above will retrieve all messages (it searches the whole mailbox) that have r
 
 `-ResendUpdatePrependTextFields`: If this switch is present, the text to be prepended will be modified per field values.  e.g. <!-- %ORIGINALSENDER% --> will be replaced with the original sender email.
 
+`-ResendToForInReceivedHeader`: Resends the message to the recipient declared in the message Received: header (if present).
+
 `-DeleteContactPhoto`: If any matching contact object contains a contact photo, the photo is deleted.
 
 `-Delete`: Deletes the item(s).
