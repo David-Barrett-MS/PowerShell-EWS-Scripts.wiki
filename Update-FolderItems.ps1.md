@@ -59,6 +59,16 @@ The above will retrieve all messages (it searches the whole mailbox) that have r
 
 `-MatchContactAddresses`: Actions will only apply to contact objects that have the given SMTP address as their email address.  Supports multiple SMTP addresses passed as an array.
 
+`-Resend`: Resends the message (resend options must also be set).
+
+`-ResendCreateDraftOnly`: Creates a draft of the message that will be resent (in the Drafts folder of the mailbox).  Message will not be sent.
+
+`-ResendFrom`: Sets the sender for the resent message.
+
+`-ResendPrependText`: Prepends the provided text to the resent message body.
+
+`-ResendUpdatePrependTextFields`: If this switch is present, the text to be prepended will be modified per field values.  e.g. <!-- %ORIGINALSENDER% --> will be replaced with the original sender email.
+
 `-DeleteContactPhoto`: If any matching contact object contains a contact photo, the photo is deleted.
 
 `-Delete`: Deletes the item(s).
@@ -90,6 +100,10 @@ The above will retrieve all messages (it searches the whole mailbox) that have r
 `-PropertiesMustMatch`: If specified, only items that match the given values in the given properties will be updated.  Properties must be supplied as a Dictionary `@{"propId" = "value"}`.
 
 `-ListMatches`: Outputs any matching items (can be collected for further processing).
+
+`-LoadItemsIndividually`: If set, a separate GetItem request is sent to retrieve each item.  Much slower (batch processing is used otherwise), but may need to be used if querying large properties.
+
+`-MaximumNumberOfItemsToProcess`: If this is set to any value higher than 0, then the script will go into -WhatIf mode once that many items have been processed.
 
 `-Credential`: Credentials used to authenticate with EWS (provided as `PSCredential`).
 
