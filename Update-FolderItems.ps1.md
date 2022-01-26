@@ -37,6 +37,11 @@ The above will delete (if `-WhatIf` is removed) any message that has a recipient
 
 The above will retrieve all messages (it searches the whole mailbox) that have recipients who are NOT from the listed domains.  The list of matching messages is stored in `$items`, which is then used to show a list containing the subject of each message.  OAuth is used to log on (works with MFA) - the tenant Id must be specified, and the script will require consent.
 
+## Example 7
+`.\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Inbox\Resend" -Office365 -OAuth -OAuthClientId ".." -OAuthTenantId ".." -OAuthSecretKey ".." -Resend -ResendToForInReceivedHeader -ResendFrom "mailbox@domain.com" -ResendPrependText "This message (originally sent from <!-- %ORIGINALSENDER% --> to <!-- %ORIGINALRECIPIENTS% --> at <!-- %ORIGINALSENTTIME% -->) has been resent by an unmonitored mailbox." -ResendUpdatePrependTextFields -ResendCreateDraftOnly -SenderNotFromAddresses @("ignoresender@domain.com") -MaximumNumberOfItemsToProcess 10 -Impersonate`
+
+The above will process the folder \Inbox\Resend and resend any items found within it that were not sent by ignoresender@domain.com.  A message is prepended to the message being resent (the fields will be replaced with the relevant data from the message).  In this case the message won't be sent, it will only be saved as a Draft (for testing purposes).  Only the first ten items will be processed (after which the script will go into -WhatIf mode and report only). 
+
 # Parameters
 
 `-Mailbox`: Specifies the source mailbox (from which items will be moved/copied).
