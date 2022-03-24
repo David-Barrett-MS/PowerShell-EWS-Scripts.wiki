@@ -1,6 +1,6 @@
 # Summary
 
-[Remove-DuplicateItems.ps1](https://github.com/David-Barrett-MS/PowerShell-EWS-Scripts/blob/master/Legacy/RecoverDeletedItems.ps1) is a PowerShell script that uses EWS (requires the EWS Managed API) to identify and remove duplicate items within a mailbox.  It can be targeted at specific folders or the whole mailbox.
+[Remove-DuplicateItems.ps1](https://github.com/David-Barrett-MS/PowerShell-EWS-Scripts/blob/master/Legacy/Remove-DuplicateItems.ps1) is a PowerShell script that uses EWS (requires the EWS Managed API) to identify and remove duplicate items within a mailbox.  It can be targeted at specific folders or the whole mailbox.
 
 ## Example 1
 
