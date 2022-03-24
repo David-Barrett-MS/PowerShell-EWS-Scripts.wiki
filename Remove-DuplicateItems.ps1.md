@@ -4,19 +4,19 @@
 
 ## Example 1
 
-`.\Remove-DuplicateItems.ps1 -Mailbox mailbox@domain.com -Office365 -Credential (Get-Credential)`
+`.\Remove-DuplicateItems.ps1 -Mailbox mailbox@domain.com -Office365 -Credential (Get-Credential) -RecurseFolders`
 
 The above will process the whole mailbox and delete (to Deleted Items folder) any duplicates it finds of items.  Duplicates are only searched for in the same folder as the original item (any found in different folders will not be matched or removed).
 
 ## Example 2
 
-`.\Remove-DuplicateItems.ps1 -Mailbox mailbox@domain.com -Office365 -Credential (Get-Credential) -MatchEntireMailbox`
+`.\Remove-DuplicateItems.ps1 -Mailbox mailbox@domain.com -Office365 -Credential (Get-Credential) -RecurseFolders -MatchEntireMailbox`
 
 The above will process the whole mailbox and delete (to Deleted Items folder) any duplicates it finds of items.  Duplicates will be matched across the entire mailbox.
 
 ## Example 3
 
-`.\Remove-DuplicateItems.ps1 -Mailbox mailbox@domain.com -Office365 -Credential (Get-Credential) -MatchEntireMailbox -DuplicateTargetFolder "\Duplicates"`
+`.\Remove-DuplicateItems.ps1 -Mailbox mailbox@domain.com -Office365 -Credential (Get-Credential)  -RecurseFolders -MatchEntireMailbox -DuplicateTargetFolder "\Duplicates"`
 
 The above will process the whole mailbox and move any duplicates it finds of items to the specified folder (in this case, a folder called Duplicates that is found directly underneath Top of Information Store).  Duplicates will be matched across the entire mailbox.
 
