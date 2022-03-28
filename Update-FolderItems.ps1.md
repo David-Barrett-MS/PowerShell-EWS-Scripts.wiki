@@ -40,7 +40,12 @@ The above will retrieve all messages (it searches the whole mailbox) that have r
 ## Example 7
 `.\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Inbox\Resend" -Office365 -OAuth -OAuthClientId ".." -OAuthTenantId ".." -OAuthSecretKey ".." -Resend -ResendToForInReceivedHeader -ResendFrom "mailbox@domain.com" -ResendPrependText "This message (originally sent from <!-- %ORIGINALSENDER% --> to <!-- %ORIGINALRECIPIENTS% --> at <!-- %ORIGINALSENTTIME% -->) has been resent by an unmonitored mailbox." -ResendUpdatePrependTextFields -ResendCreateDraftOnly -SenderNotFromAddresses @("ignoresender@domain.com") -MaximumNumberOfItemsToProcess 10 -Impersonate`
 
-The above will process the folder \Inbox\Resend and resend any items found within it that were not sent by ignoresender@domain.com.  A message is prepended to the message being resent (the fields will be replaced with the relevant data from the message).  In this case the message won't be sent, it will only be saved as a Draft (for testing purposes).  Only the first ten items will be processed (after which the script will go into -WhatIf mode and report only). 
+The above will process the folder \Inbox\Resend and resend any items found within it that were not sent by ignoresender@domain.com.  A message is prepended to the message being resent (the fields will be replaced with the relevant data from the message).  In this case the message won't be sent, it will only be saved as a Draft (for testing purposes).  Only the first ten items will be processed (after which the script will go into -WhatIf mode and report only).
+
+## Example 8
+`.\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -ProcessSubfolders -Office365 -Credential (Get-Credential) -PropertiesMustMatch @{"0x001A001F" = "IPM.Note"} -CreatedBefore "01/01/2020" -Delete -WhatIf`
+
+The above will find all email messages (items of message class IPM.Note) that were created before 1/1/2020 and delete them (if `-WhatIf` is removed).
 
 # Parameters
 
