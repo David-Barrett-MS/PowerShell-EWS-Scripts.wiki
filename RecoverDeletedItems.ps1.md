@@ -8,7 +8,7 @@
 
 The above will process all items in the Deleted Items folder (note that it won't process subfolders) and output which items it would recover to where (items are identified by Id).  Remove -whatif to perform the restore.
 
-## Parameters
+# Parameters
 
 `-Mailbox`: Specifies the source mailbox (from which items will be moved/copied).
 
