@@ -6,7 +6,7 @@ The scripts in the Legacy folder are self-contained.  They will receive minimal 
 
 **All scripts are provided as samples only.**  It is up to the user to validate that they work, and to take any necessary precautions before running (e.g. backing up a mailbox).  Some of the scripts are potentially highly destructive (depending upon the parameters passed in).
 
-To use the scripts with Exchange Online, you must use OAuth.  Please see [this guide](/Exchange-Online-OAuth-Configuration) for the initial configuration steps.
+To use the scripts with Exchange Online, you must use OAuth.  Please see [this guide](/David-Barrett-MS/PowerShell-EWS-Scripts/wiki/Exchange-Online-OAuth-Configuration) for the initial configuration steps.
 
 ### [Create-MailboxBatches.ps1](https://github.com/David-Barrett-MS/PowerShell-EWS-Scripts/wiki/Create-MailboxBatches.ps1)
 This script can be used to create lists of mailboxes, each list containing a specific number of mailboxes.
