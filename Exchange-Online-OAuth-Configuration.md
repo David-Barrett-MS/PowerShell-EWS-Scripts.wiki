@@ -12,6 +12,9 @@ To be able to successfully use any of the scripts in this repository against Exc
 
 `-OAuthCertificate`: The OAuth certificate to be used when obtaining access token (this flow requires access to the private key of the certificate uploaded to Azure AD).  Application permissions are requested in this scenario.  You can obtain a certificate from your own certificate store using the thumbprint: Get-Item Cert:\CurrentUser\My\50B510B4AE120D9B0EE3F059B6DD494469CD6D3B.
 
+The scripts require no external libraries to use OAuth except when using certificate authentication.  In that case, the scripts require MSAL (just place the current version of the MSAL library in the same folder as the script if you need to use certificate authentication).
+
+
 ## Configuring the application
 
 The full guidance for registering an application in Azure AD for it to be able to access mailboxes using EWS is documented here: https://learn.microsoft.com/en-us/exchange/client-developer/exchange-web-services/how-to-authenticate-an-ews-application-by-using-oauth#register-your-application
