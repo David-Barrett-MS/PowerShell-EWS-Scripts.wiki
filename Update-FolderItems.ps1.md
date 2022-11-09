@@ -59,6 +59,8 @@ The above will find all email messages (items of message class IPM.Note) that we
 
 `-ProcessSubfolders`: When specified, subfolders will also be processed.
 
+`-AssociatedItems`: When specified, hidden (associated) items of the folder are processed (normal items are ignored).
+
 `-AddItemProperties`: Adds the given property(ies) to the item(s) (must be supplied as hash table @{}).
 
 `-DeleteItemProperties`: Deletes the given property(ies) from the item(s).
