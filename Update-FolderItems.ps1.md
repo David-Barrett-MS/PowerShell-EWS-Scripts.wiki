@@ -47,6 +47,11 @@ The above will process the folder \Inbox\Resend and resend any items found withi
 
 The above will find all email messages (items of message class IPM.Note) that were created before 1/1/2020 and delete them (if `-WhatIf` is removed).
 
+## Example 9
+`.\Update-FolderItems.ps1 -Mailbox mailbox@e19.local -AssociatedItems -PublicFolders -ProcessSubfolders -EwsUrl "https://e1.e19.local/EWS/Exchange.asmx" -Credential (Get-Credential) -PropertiesMustMatch @{"0x001A001F" = "IPM.Rule.Version2.Message"} -Delete  -HardDelete`
+
+The above will find and delete all rules set on public folders in an Exchange On-premises environment.  Note that the authenticating account must have Owner rights over all the public folders for this to work.
+
 # Parameters
 
 `-Mailbox`: Specifies the source mailbox (from which items will be moved/copied).
