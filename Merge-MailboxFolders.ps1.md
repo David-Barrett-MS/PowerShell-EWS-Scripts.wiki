@@ -107,8 +107,6 @@ OAuth is used to log-on to the mailbox, and it uses the specified application wh
 
 `-Office365`: If set, requests are directed to Office 365 endpoint (overrides -EwsUrl).
 
-`-Exchange2007`: By default, script will specify Exchange 2010 (to work with 2010 and higher).  If using 2007, this switch must be specified.
-
 `-EWSManagedApiPath`: Path to managed API (if omitted, a search of standard paths is performed).
 
 `-IgnoreSSLCertificate`: If set, invalid SSL certificates will be ignored and the connection made regardless.  Use with care, required for self-signed certificates.
