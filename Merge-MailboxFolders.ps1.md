@@ -59,11 +59,15 @@ OAuth is used to log-on to the mailbox, and it uses the specified application wh
 
 `-OnlyItemsCreatedBefore`: If specified, only items that were created before the specified date will be processed (useful for archiving).
 
-`-OnlyItemsSentReceivedBefore`: If specified, only items that were sent of received before the specified date will be processed (useful for archiving).
+`-OnlyItemsSentReceivedBefore`: If specified, only items that were sent or received before the specified date will be processed (useful for archiving).
 
-`-OnlyItemsCreatedAfter`: If specified, only items that were created before the specified date will be processed (useful for archiving).
+`-OnlyItemsCreatedAfter`: If specified, only items that were created after the specified date will be processed (useful for archiving).
 
-`-OnlyItemsSentReceivedAfter`: If specified, only items that were sent of received before the specified date will be processed (useful for archiving).
+`-OnlyItemsSentReceivedAfter`: If specified, only items that were sent or received after the specified date will be processed (useful for archiving).
+
+`-OnlyItemsModifiedBefore`: If specified, only items that were modified before the specified date will be processed.
+
+`-OnlyItemsModifiedAfter`: If specified, only items that were modified after the specified date will be processed.
 
 `-ByFolderId`: When specified, the folders in MergeFolderList are identified by EwsId (not path).
 
