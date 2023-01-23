@@ -8,6 +8,13 @@
 
 The above will remove any folders found within the entire mailbox (starting from root) that were created within the last day.  It excludes some system folders (more could/should be excluded, but I haven't gone through them in detail).  The authenticating account used had ApplicationImpersonation rights to the mailbox being accessed.  Note that the -WhatIf parameter prevents any actions actually being applied to the mailbox (but any folders that would be deleted/purged will be logged).
 
+## Example 2
+
+`.\Update-Folders.ps1 -Mailbox mailbox@domain.com -FolderPaths @("WellKnownFolderName.LocalFailures","WellKnownFolderName.ServerFailures") -Office365 -PropertiesMustMatch @{"0x36DA0102" = @([byte]0x01,0x04,0x00,0x00,0x10,0x00)} -AddFolderProperties @{"0x36DA0102" = "010408001000"; "0x36de0003" = 0x10000000 } -OAuth -OAuthTenantId "<TENANTID>" -OAuthClientId "<APPLICATIONID>" -OAuthSecretKey "<SECRETKEY>" -Impersonate`
+
+This checks for a specific value set for PR_EXTENDED_FOLDER_FLAGS on the LocalFailures or ServerFailures folder.  If the property matches the passed value (which is incorrect for these folders), then it is modified to the correct value (and another property also written).  This example shows how to deal with binary MAPI properties for both filtering and updating.
+
+
 # Parameters
 
 `-Mailbox`: Specifies the source mailbox (from which items will be moved/copied).
