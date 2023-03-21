@@ -2,24 +2,33 @@
 
 [Update-FolderItems.ps1](https://github.com/David-Barrett-MS/PowerShell-EWS-Scripts/blob/master/Legacy/Update-FolderItems.ps1) is a PowerShell script that uses EWS (requires the EWS Managed API) to update items within a mailbox.  It can be used for multiple folders, and automated against multiple mailboxes.  The script handles throttling and so works against large Office 365 mailboxes.
 
+The below examples assume that the Azure AD application registration details have been stored in PowerShell variables e.g.
+```
+$Mailbox = "mailbox@domain.com"
+$clientId = "Application Id"
+$tenantId = "Tenant Id"
+$secretKey = "Secret key" # App only auth
+$redirectUrl = "http://localhost/" # Delegate auth
+```
+
 ## Example 1
 
 ```
-.\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Contacts" -Office365 -Credential (Get-Credential) -DeleteContactPhoto
+.\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Contacts" -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl -DeleteContactPhoto
 ```
 
 The above will remove any contact photos from items in the Contacts folder of the mailbox.
 
 ## Example 2
 ```
-.\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Inbox" -Office365 -Credential (Get-Credential) -PropertiesMustMatch @{"0x00360003" = 2} -AddItemProperties @{"0x00360003" = 0; "0x002B000b" = $false } -WhatIf
+.\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Inbox" -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl -PropertiesMustMatch @{"0x00360003" = 2} -AddItemProperties @{"0x00360003" = 0; "0x002B000b" = $false } -WhatIf
 ```
 
 The above will search for any items that have PR_SENSITIVITY (MAPI property 0x0036003) set to a value of 2, and for those items it will set PR_SENSITIVITY to 0 and PR_RECIPIENT_REASSIGNMENT_PROHIBITED (MAPI property 0x002B00B) to false.  In this case, as `-WhatIf` is specified, no changes will be written - run without `-WhatIf` to make changes.
 
 ## Example 3
 ```
-$items = .\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Inbox" -Office365 -Credential (Get-Credential) -PropertiesMustExist @("0x30190102" ) -ListMatches
+$items = .\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Inbox" -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl -PropertiesMustExist @("0x30190102" ) -ListMatches
 $items.Subject
 ```
 
@@ -27,21 +36,21 @@ The above will search for any items that have a retention policy applied (they h
 
 ## Example 4
 ```
-.\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Root" -AssociatedItems -Office365 -Credential (Get-Credential) -PropertiesMustMatch @{"0x001A001F" = "IPM.Configuration.OWA.AutocompleteCache"} -Delete
+.\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Root" -AssociatedItems -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl -PropertiesMustMatch @{"0x001A001F" = "IPM.Configuration.OWA.AutocompleteCache"} -Delete
 ```
 
 The above will delete the AutoComplete cache message from a mailbox (which will remove the Outlook email address cache).
 
 ## Example 5
 ```
-.\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Inbox" -Office365 -Credential $c -RecipientsNotFromDomains @("domain1.co.uk", "domain2.com", "domain3.com") -Delete -WhatIf
+.\Update-FolderItems.ps1 -Mailbox $Mailbox -FolderPath "WellKnownFolderName.Inbox" -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl -RecipientsNotFromDomains @("domain1.co.uk", "domain2.com", "domain3.com") -Delete -WhatIf
 ```
 
 The above will delete (if `-WhatIf` is removed) any message that has a recipient that is NOT included in the list of domains.
 
 ## Example 6
 ```
-$items = .\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.MsgFolderRoot" -ProcessSubfolders -Office365 -OAuth -OAuthTenantId "tenant GUID" -RecipientsNotFromDomains @("domain1.co.uk", "domain2.com", "domain3.com") -ListMatches
+$items = .\Update-FolderItems.ps1 -Mailbox $Mailbox -FolderPath "WellKnownFolderName.MsgFolderRoot" -ProcessSubfolders -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl -RecipientsNotFromDomains @("domain1.co.uk", "domain2.com", "domain3.com") -ListMatches
 $items | select subject | ft
 ```
 
@@ -49,14 +58,14 @@ The above will retrieve all messages (it searches the whole mailbox) that have r
 
 ## Example 7
 ```
-.\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Inbox\Resend" -Office365 -OAuth -OAuthClientId ".." -OAuthTenantId ".." -OAuthSecretKey ".." -Resend -ResendToForInReceivedHeader -ResendFrom "mailbox@domain.com" -ResendPrependText "This message (originally sent from <!-- %ORIGINALSENDER% --> to <!-- %ORIGINALRECIPIENTS% --> at <!-- %ORIGINALSENTTIME% -->) has been resent by an unmonitored mailbox." -ResendUpdatePrependTextFields -ResendCreateDraftOnly -SenderNotFromAddresses @("ignoresender@domain.com") -MaximumNumberOfItemsToProcess 10 -Impersonate
+.\Update-FolderItems.ps1 -Mailbox $Mailbox -FolderPath "WellKnownFolderName.Inbox\Resend" -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthSecretKey $secretKey -Resend -ResendToForInReceivedHeader -ResendFrom "mailbox@domain.com" -ResendPrependText "This message (originally sent from <!-- %ORIGINALSENDER% --> to <!-- %ORIGINALRECIPIENTS% --> at <!-- %ORIGINALSENTTIME% -->) has been resent by an unmonitored mailbox." -ResendUpdatePrependTextFields -ResendCreateDraftOnly -SenderNotFromAddresses @("ignoresender@domain.com") -MaximumNumberOfItemsToProcess 10 -Impersonate
 ```
 
 The above will process the folder \Inbox\Resend and resend any items found within it that were not sent by ignoresender@domain.com.  A message is prepended to the message being resent (the fields will be replaced with the relevant data from the message).  In this case the message won't be sent, it will only be saved as a Draft (for testing purposes).  Only the first ten items will be processed (after which the script will go into -WhatIf mode and report only).
 
 ## Example 8
 ```
-.\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -ProcessSubfolders -Office365 -Credential (Get-Credential) -PropertiesMustMatch @{"0x001A001F" = "IPM.Note"} -CreatedBefore "01/01/2020" -Delete -WhatIf
+.\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -ProcessSubfolders -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl -PropertiesMustMatch @{"0x001A001F" = "IPM.Note"} -CreatedBefore "01/01/2020" -Delete -WhatIf
 ```
 
 The above will find all email messages (items of message class IPM.Note) that were created before 1/1/2020 and delete them (if `-WhatIf` is removed).
