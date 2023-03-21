@@ -2,7 +2,7 @@
 
 [Update-Folders.ps1](https://github.com/David-Barrett-MS/PowerShell-EWS-Scripts/blob/master/Legacy/Update-Folders.ps1) is a PowerShell script that uses EWS (requires the EWS Managed API) to update folders within a mailbox (note that this can also affect items in a mailbox, for example if a folder is deleted).  It can be used for multiple folders, and automated against multiple mailboxes.  The script handles throttling and so works against large Office 365 mailboxes.  Note that OAuth is required for Office 365.
 
-The below example assume that the Azure AD application registration details have been stored in PowerShell variables e.g.
+The below examples assume that the Azure AD application registration details have been stored in PowerShell variables e.g.
 ```
 $Mailbox = "mailbox@domain.com"
 $clientId = "Application Id"
