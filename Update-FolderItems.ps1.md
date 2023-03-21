@@ -3,7 +3,7 @@
 [Update-FolderItems.ps1](https://github.com/David-Barrett-MS/PowerShell-EWS-Scripts/blob/master/Legacy/Update-FolderItems.ps1) is a PowerShell script that uses EWS (requires the EWS Managed API) to update items within a mailbox.  It can be used for multiple folders, and automated against multiple mailboxes.  The script handles throttling and so works against large Office 365 mailboxes.
 
 The below examples assume that the Azure AD application registration details have been stored in PowerShell variables e.g.
-```
+```PowerShell
 $Mailbox = "mailbox@domain.com"
 $clientId = "Application Id"
 $tenantId = "Tenant Id"
