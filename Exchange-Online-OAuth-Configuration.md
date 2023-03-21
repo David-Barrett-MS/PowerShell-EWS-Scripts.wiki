@@ -14,7 +14,6 @@ To be able to successfully use any of the scripts in this repository against Exc
 
 The scripts require no external libraries to use OAuth except when using certificate authentication.  In that case, the scripts require [MSAL](https://learn.microsoft.com/en-us/azure/active-directory/develop/msal-overview) (just place the current version of the MSAL library in the same folder as the script if you need to use certificate authentication).
 
-
 ## Configuring the application
 
 The full guidance for registering an application in Azure AD for it to be able to access mailboxes using EWS is documented here: https://learn.microsoft.com/en-us/exchange/client-developer/exchange-web-services/how-to-authenticate-an-ews-application-by-using-oauth#register-your-application
@@ -22,7 +21,6 @@ The full guidance for registering an application in Azure AD for it to be able t
 The below guide gives the steps to register an application for use with scripts in this repository using application access with secret key (the steps were taken from the above article, but I've included the specific requirements for the scripts).
 
 ### Register your application
-
 
 1. Open a browser and navigate to the [Azure Active Directory admin center](https://aad.portal.azure.com) and login using an account with appropriate permissions to add an application registration (e.g. tenant administrator).
 
@@ -74,6 +72,8 @@ The below guide gives the steps to register an application for use with scripts 
 
 Once the above steps are completed, you should be able to test the appropriate script.  For example, to use the above details with the Remove-DuplicateItems.ps1 script, you would use the following command from PowerShell:
 
-`.\Remove-DuplicateItems.ps1 -Mailbox 1@demonmaths.co.uk -Office365 -RecurseFolders -MatchEntireMailbox -OAuth -OAuthClientId f61d7821-7aaf-4d24-b34f-ca50528bcc7b -OAuthTenantId fc69f6a8-90cd-4047-977d-0c768925b8ec -OAuthSecretKey xx -Impersonate -WhatIf`
+```
+.\Remove-DuplicateItems.ps1 -Mailbox 1@demonmaths.co.uk -Office365 -RecurseFolders -MatchEntireMailbox -OAuth -OAuthClientId f61d7821-7aaf-4d24-b34f-ca50528bcc7b -OAuthTenantId fc69f6a8-90cd-4047-977d-0c768925b8ec -OAuthSecretKey xx -Impersonate -WhatIf
+```
 
 There is no need to pass in the `-OAuthRedirectUrl` parameter as we configured the default value for the script when registering the application.
