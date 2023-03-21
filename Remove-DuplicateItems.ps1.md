@@ -14,19 +14,25 @@ The following examples are all against Office 365 (Exchange Online), which requi
 
 ## Example 1
 
-`.\Remove-DuplicateItems.ps1 -Mailbox $mailbox -Office365 -RecurseFolders -OAuth -OAuthClientId $clientId -OAuthTenantId $tenantId -OAuthSecretKey $secretKey`
+```
+.\Remove-DuplicateItems.ps1 -Mailbox $mailbox -Office365 -RecurseFolders -OAuth -OAuthClientId $clientId -OAuthTenantId $tenantId -OAuthSecretKey $secretKey
+```
 
 The above will process the whole (Office 365 hosted) mailbox and delete (to Deleted Items folder) any duplicates it finds of items.  Duplicates are only searched for in the same folder as the original item (any found in different folders will not be matched or removed).
 
 ## Example 2
 
-`.\Remove-DuplicateItems.ps1 -Mailbox $mailbox -Office365 -RecurseFolders -MatchEntireMailbox  -OAuth -OAuthClientId $clientId -OAuthTenantId $tenantId -OAuthSecretKey $secretKey`
+```
+.\Remove-DuplicateItems.ps1 -Mailbox $mailbox -Office365 -RecurseFolders -MatchEntireMailbox  -OAuth -OAuthClientId $clientId -OAuthTenantId $tenantId -OAuthSecretKey $secretKey
+```
 
 The above will process the whole (Office 365 hosted) mailbox and delete (to Deleted Items folder) any duplicates it finds of items.  Duplicates will be matched across the entire mailbox.
 
 ## Example 3
 
-`.\Remove-DuplicateItems.ps1 -Mailbox $mailbox -Office365 -OAuth -OAuthClientId $clientId -OAuthTenantId $tenantId -OAuthSecretKey $secretKey -RecurseFolders -MatchEntireMailbox -DuplicateTargetFolder "\Duplicates"`
+```
+.\Remove-DuplicateItems.ps1 -Mailbox $mailbox -Office365 -OAuth -OAuthClientId $clientId -OAuthTenantId $tenantId -OAuthSecretKey $secretKey -RecurseFolders -MatchEntireMailbox -DuplicateTargetFolder "\Duplicates"
+```
 
 The above will process the whole (Office 365 hosted) mailbox and move any duplicates it finds of items to the specified folder (in this case, a folder called Duplicates that is found directly underneath Top of Information Store).  Duplicates will be matched across the entire mailbox.
 
