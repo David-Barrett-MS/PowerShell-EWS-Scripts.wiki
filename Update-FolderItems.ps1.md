@@ -14,21 +14,21 @@ $redirectUrl = "http://localhost/" # Delegate auth
 ## Example 1
 
 ```
-.\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Contacts" -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl -DeleteContactPhoto
+.\Update-FolderItems.ps1 -Mailbox $Mailbox -FolderPath "WellKnownFolderName.Contacts" -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl -DeleteContactPhoto
 ```
 
 The above will remove any contact photos from items in the Contacts folder of the mailbox.
 
 ## Example 2
 ```
-.\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Inbox" -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl -PropertiesMustMatch @{"0x00360003" = 2} -AddItemProperties @{"0x00360003" = 0; "0x002B000b" = $false } -WhatIf
+.\Update-FolderItems.ps1 -Mailbox $Mailbox -FolderPath "WellKnownFolderName.Inbox" -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl -PropertiesMustMatch @{"0x00360003" = 2} -AddItemProperties @{"0x00360003" = 0; "0x002B000b" = $false } -WhatIf
 ```
 
 The above will search for any items that have PR_SENSITIVITY (MAPI property 0x0036003) set to a value of 2, and for those items it will set PR_SENSITIVITY to 0 and PR_RECIPIENT_REASSIGNMENT_PROHIBITED (MAPI property 0x002B00B) to false.  In this case, as `-WhatIf` is specified, no changes will be written - run without `-WhatIf` to make changes.
 
 ## Example 3
 ```
-$items = .\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Inbox" -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl -PropertiesMustExist @("0x30190102" ) -ListMatches
+$items = .\Update-FolderItems.ps1 -Mailbox $Mailbox -FolderPath "WellKnownFolderName.Inbox" -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl -PropertiesMustExist @("0x30190102" ) -ListMatches
 $items.Subject
 ```
 
@@ -36,7 +36,7 @@ The above will search for any items that have a retention policy applied (they h
 
 ## Example 4
 ```
-.\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Root" -AssociatedItems -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl -PropertiesMustMatch @{"0x001A001F" = "IPM.Configuration.OWA.AutocompleteCache"} -Delete
+.\Update-FolderItems.ps1 -Mailbox $Mailbox -FolderPath "WellKnownFolderName.Root" -AssociatedItems -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl -PropertiesMustMatch @{"0x001A001F" = "IPM.Configuration.OWA.AutocompleteCache"} -Delete
 ```
 
 The above will delete the AutoComplete cache message from a mailbox (which will remove the Outlook email address cache).
