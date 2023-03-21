@@ -7,16 +7,17 @@ The below example assume that the Azure AD application registration details have
 $Mailbox = "mailbox@domain.com"
 $clientId = "Application Id"
 $tenantId = "Tenant Id"
-$secretKey = "Secret key"
+$secretKey = "Secret key" # App only auth
+$redirectUrl = "http://localhost/" # Delegate auth
 ```
 
 ## Example 1
 
 ```
-.\Update-Folders.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Root" -ProcessSubfolders -ExcludedFolderPaths ("\ApplicationDataRoot", "\GraphStore", "\ExchangeSyncData", "\Recoverable Items", "\Top of Information Store\Contacts") -Office365 -CreatedAfter  ([DateTime]::Now.AddDays(-1)) -Purge -HardPurge -Delete -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthSecretKey $secretKey -Impersonate -WhatIf
+.\Update-Folders.ps1 -Mailbox $Mailbox -FolderPath "WellKnownFolderName.Root" -ProcessSubfolders -ExcludedFolderPaths ("\ApplicationDataRoot", "\GraphStore", "\ExchangeSyncData", "\Recoverable Items", "\Top of Information Store\Contacts") -Office365 -CreatedAfter  ([DateTime]::Now.AddDays(-1)) -Purge -HardPurge -Delete -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl -Impersonate -WhatIf
 ```
 
-The above will remove any folders found within the entire mailbox (starting from root) that were created within the last day.  It excludes some system folders (more could/should be excluded, but I haven't gone through them in detail).  The authenticating account used had ApplicationImpersonation rights to the mailbox being accessed.  Note that the -WhatIf parameter prevents any actions actually being applied to the mailbox (but any folders that would be deleted/purged will be logged).
+The above will remove any folders found within the entire mailbox (starting from root) that were created within the last day.  It excludes some system folders (more could/should be excluded, but I haven't gone through them in detail).  The authenticating account used had ApplicationImpersonation rights to the mailbox being accessed.  Note that the -WhatIf parameter prevents any actions actually being applied to the mailbox (but any folders that would be deleted/purged will be logged).  The script logs on using delegate auth flow (user will be prompted to log in to their mailbox).
 
 ## Example 2
 
