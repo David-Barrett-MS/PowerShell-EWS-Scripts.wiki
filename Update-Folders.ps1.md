@@ -1,18 +1,38 @@
 # Summary
 
-[Update-Folders.ps1](https://github.com/David-Barrett-MS/PowerShell-EWS-Scripts/blob/master/Legacy/Update-Folders.ps1) is a PowerShell script that uses EWS (requires the EWS Managed API) to update folders within a mailbox (note that this can also affect items in a mailbox, for example if a folder is deleted).  It can be used for multiple folders, and automated against multiple mailboxes.  The script handles throttling and so works against large Office 365 mailboxes.
+[Update-Folders.ps1](https://github.com/David-Barrett-MS/PowerShell-EWS-Scripts/blob/master/Legacy/Update-Folders.ps1) is a PowerShell script that uses EWS (requires the EWS Managed API) to update folders within a mailbox (note that this can also affect items in a mailbox, for example if a folder is deleted).  It can be used for multiple folders, and automated against multiple mailboxes.  The script handles throttling and so works against large Office 365 mailboxes.  Note that OAuth is required for Office 365.
+
+The below example assume that the Azure AD application registration details have been stored in PowerShell variables e.g.
+```
+$Mailbox = "mailbox@domain.com"
+$clientId = "Application Id"
+$tenantId = "Tenant Id"
+$secretKey = "Secret key"
+```
 
 ## Example 1
 
-`.\Update-Folders.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Root" -ProcessSubfolders -ExcludedFolderPaths ("\ApplicationDataRoot", "\GraphStore", "\ExchangeSyncData", "\Recoverable Items", "\Top of Information Store\Contacts") -Office365 -Credential (Get-Credential) -CreatedAfter  ([DateTime]::Now.AddDays(-1)) -Purge -HardPurge -Delete -Impersonate -WhatIf`
+```
+.\Update-Folders.ps1 -Mailbox mailbox@domain.com -FolderPath "WellKnownFolderName.Root" -ProcessSubfolders -ExcludedFolderPaths ("\ApplicationDataRoot", "\GraphStore", "\ExchangeSyncData", "\Recoverable Items", "\Top of Information Store\Contacts") -Office365 -CreatedAfter  ([DateTime]::Now.AddDays(-1)) -Purge -HardPurge -Delete -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthSecretKey $secretKey -Impersonate -WhatIf
+```
 
 The above will remove any folders found within the entire mailbox (starting from root) that were created within the last day.  It excludes some system folders (more could/should be excluded, but I haven't gone through them in detail).  The authenticating account used had ApplicationImpersonation rights to the mailbox being accessed.  Note that the -WhatIf parameter prevents any actions actually being applied to the mailbox (but any folders that would be deleted/purged will be logged).
 
 ## Example 2
 
-`.\Update-Folders.ps1 -Mailbox mailbox@domain.com -FolderPaths @("WellKnownFolderName.LocalFailures","WellKnownFolderName.ServerFailures") -Office365 -PropertiesMustMatch @{"0x36DA0102" = @([byte]0x01,0x04,0x00,0x00,0x10,0x00)} -AddFolderProperties @{"0x36DA0102" = "010408001000"; "0x36de0003" = 0x10000000 } -OAuth -OAuthTenantId "<TENANTID>" -OAuthClientId "<APPLICATIONID>" -OAuthSecretKey "<SECRETKEY>" -Impersonate`
+```
+.\Update-Folders.ps1 -Mailbox $mailbox -FolderPaths @("WellKnownFolderName.LocalFailures","WellKnownFolderName.ServerFailures") -Office365 -PropertiesMustMatch @{"0x36DA0102" = @([byte]0x01,0x04,0x00,0x00,0x10,0x00)} -AddFolderProperties @{"0x36DA0102" = "010408001000"; "0x36de0003" = 0x10000000 } -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthSecretKey $secretKey -Impersonate
+```
 
-This checks for a specific value set for PR_EXTENDED_FOLDER_FLAGS on the LocalFailures or ServerFailures folder.  If the property matches the passed value (which is incorrect for these folders), then it is modified to the correct value (and another property also written).  This example shows how to deal with binary MAPI properties for both filtering and updating.
+This checks for a specific value set for PR_EXTENDED_FOLDER_FLAGS on the LocalFailures or ServerFailures folder.  If the property matches the passed value (which is incorrect for these folders), then it is modified to the correct value (and another property also written).  This example shows how to deal with binary MAPI properties for both filtering and updating.  It uses OAuth with the app-only flow to access the mailbox.
+
+## Example 3
+
+```
+.\Update-Folders.ps1 -Mailbox $Mailbox -FolderPaths @("WellKnownFolderName.MsgFolderRoot\Archive") -Office365 -AddFolderProperties @{"0x301D0003" = 1 } -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthSecretKey $secretKey -Impersonate
+```
+
+This adds (or updates) [PidTagRetentionFlags](https://learn.microsoft.com/en-us/openspecs/exchange_server_protocols/ms-oxcmsg/8e03d9d0-0d9d-4620-901c-2343747136eb) on the Top of Information Store\Archive folder and sets its value to 1.  It uses OAuth with the app-only flow to access the mailbox.
 
 
 # Parameters
