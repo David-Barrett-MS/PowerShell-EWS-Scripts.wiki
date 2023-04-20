@@ -49,15 +49,15 @@ The above will process all items in the RecoverableItems/Deletions folder of the
 
 `-UseJunkRestoreFolder`: If specified, and the PidLidSpamOriginalFolder property is set on the message, the script will attempt to restore to that folder.
 
-`-Credential`: Credentials used to authenticate with EWS (provided as `PSCredential`).
+`-Credential`: Credentials used to authenticate with EWS (provided as `PSCredential`).  Note this will only work with Exchange on-premises.
 
-`-OAuth`: when specified, will use OAuth to access the mailbox (required for MFA enabled accounts) - this requires the ADAL dlls to be available.
+`-OAuth`: when specified, will use OAuth to access the mailbox (required for Office 365 mailboxes).  MSAL is required for certificate auth.
 
-`-OAuthClientId`: The application Id as registered in Azure AD.  If not specified, a global registration will be used that supports delegated access only.
+`-OAuthClientId`: The application Id as registered in Azure AD.
 
 `-OAuthTenantId`: The tenant Id of the tenant being accessed.
 
-`-OAuthRedirectUri`: The redirect Uri of the Azure registered application.
+`-OAuthRedirectUri`: The redirect Uri of the Azure registered application (required for delegate auth, but not app auth).
 
 `-OAuthSecretKey`: If using application permissions, specify the secret key OR certificate.
 
