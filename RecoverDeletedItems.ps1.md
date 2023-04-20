@@ -2,11 +2,26 @@
 
 [RecoverDeletedItems.ps1](https://github.com/David-Barrett-MS/PowerShell-EWS-Scripts/blob/master/Legacy/RecoverDeletedItems.ps1) is a PowerShell script that uses EWS (requires the EWS Managed API) to recover deleted items within a mailbox.  Items can all be restored to a specified folder, or to the folder from which they were deleted (if that information is available).
 
+The below examples assume that the Azure AD application registration details have been stored in PowerShell variables e.g.
+```PowerShell
+$SourceMailbox = "mailbox@domain.com"
+$clientId = "Application Id"
+$tenantId = "Tenant Id"
+$secretKey = "Secret key" # App only auth
+$redirectUrl = "http://localhost/code" # Delegate auth
+```
+
 ## Example 1
 
-`.\RecoverDeletedItems.ps1 -Mailbox mailbox@domain.com -RestoreFromFolder "WellKnownFolderName.DeletedItems" -Office365 -Credential (Get-Credential) -WhatIf`
+`.\RecoverDeletedItems.ps1 -Mailbox mailbox@domain.com -RestoreFromFolder "WellKnownFolderName.DeletedItems" -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl -WhatIf`
 
 The above will process all items in the Deleted Items folder (note that it won't process subfolders) and output which items it would recover to where (items are identified by Id).  Remove -whatif to perform the restore.
+
+## Example 2
+
+`.\RecoverDeletedItems.ps1 -Mailbox mailbox@domain.com -Archive -RestoreFromFolder "WellKnownFolderName.ArchiveRecoverableItemsDeletions" -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl -WhatIf`
+
+The above will process all items in the RecoverableItems/Deletions folder of the archive mailbox folder (note that it won't process subfolders) and output which items it would recover to where (items are identified by Id).  Remove -whatif to perform the restore.
 
 # Parameters
 
