@@ -21,7 +21,7 @@ The above will process all items in the Deleted Items folder (note that it won't
 
 ```.\RecoverDeletedItems.ps1 -Mailbox $Mailbox -Archive -RestoreFromFolder "WellKnownFolderName.ArchiveRecoverableItemsDeletions" -Office365 -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthSecretKey $secretKey -WhatIf```
 
-The above will process all items in the RecoverableItems/Deletions folder of the archive mailbox folder (note that it won't process subfolders) and output which items it would recover to where (items are identified by Id).  Remove -whatif to perform the restore.
+The above will process all items in the RecoverableItems/Deletions folder of the archive mailbox and output which items it would recover to where (items are identified by Id).  Remove -whatif to perform the restore.
 
 # Parameters
 
