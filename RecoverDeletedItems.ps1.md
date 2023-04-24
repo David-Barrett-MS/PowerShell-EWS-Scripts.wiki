@@ -11,6 +11,8 @@ $secretKey = "Secret key" # App only auth
 $redirectUrl = "http://localhost/code" # Delegate auth
 ```
 
+For instructions setting up the Azure application, see [Exchange Online OAuth Configuration](https://github.com/David-Barrett-MS/PowerShell-EWS-Scripts/wiki/Exchange-Online-OAuth-Configuration).
+
 ## Example 1
 
 ```.\RecoverDeletedItems.ps1 -Mailbox $Mailbox -RestoreFromFolder "WellKnownFolderName.DeletedItems" -Office365 -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl -WhatIf```
