@@ -15,19 +15,25 @@ For instructions setting up the Azure application, see [Exchange Online OAuth Co
 
 ## Example 1
 
-```.\RecoverDeletedItems.ps1 -Mailbox $Mailbox -RestoreFromFolder "WellKnownFolderName.DeletedItems" -Office365 -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl -WhatIf```
+```PowerShell
+.\RecoverDeletedItems.ps1 -Mailbox $Mailbox -RestoreFromFolder "WellKnownFolderName.DeletedItems" -Office365 -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl -WhatIf
+```
 
 The above will process all items in the Deleted Items folder (note that it won't process subfolders) and output which items it would recover to where (items are identified by Id).  Remove -whatif to perform the restore.
 
 ## Example 2
 
-```.\RecoverDeletedItems.ps1 -Mailbox $Mailbox -Archive -RestoreFromFolder "WellKnownFolderName.ArchiveRecoverableItemsDeletions" -Office365 -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthSecretKey $secretKey -WhatIf```
+```PowerShell
+.\RecoverDeletedItems.ps1 -Mailbox $Mailbox -Archive -RestoreFromFolder "WellKnownFolderName.ArchiveRecoverableItemsDeletions" -Office365 -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthSecretKey $secretKey -WhatIf
+```
 
 The above will process all items in the RecoverableItems/Deletions folder of the archive mailbox and output which items it would recover to where (items are identified by Id).  Remove -whatif to perform the restore.
 
 ## Example 3
 
-```.\RecoverDeletedItems.ps1 -Mailbox $Mailbox -Archive -RestoreFromFolder "WellKnownFolderName.ArchiveRecoverableItemsDeletions" -RestorePolicyTag "fc92a703-51e3-411f-b850-4966668ee49c" -Office365 -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthSecretKey $secretKey -WhatIf```
+```PowerShell
+.\RecoverDeletedItems.ps1 -Mailbox $Mailbox -Archive -RestoreFromFolder "WellKnownFolderName.ArchiveRecoverableItemsDeletions" -RestorePolicyTag "fc92a703-51e3-411f-b850-4966668ee49c" -Office365 -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthSecretKey $secretKey -WhatIf
+```
 
 The above will process items in the RecoverableItems/Deletions folder of the archive mailbox and display which items it would recover to where (items are identified by Id).  Only items that have a policy tag of the given GUID will be restored (GUID value is the RetentionId shown by [Get-RetentionPolicyTag](https://learn.microsoft.com/en-us/powershell/module/exchange/get-retentionpolicytag?view=exchange-ps)) Remove -whatif to perform the restore.
 
