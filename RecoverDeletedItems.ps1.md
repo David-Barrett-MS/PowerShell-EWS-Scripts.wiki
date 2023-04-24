@@ -33,60 +33,62 @@ The above will process items in the RecoverableItems/Deletions folder of the arc
 
 # Parameters
 
-`-Mailbox`: Specifies the source mailbox (from which items will be moved/copied).
+```-Mailbox```: Specifies the source mailbox (from which items will be moved/copied).
 
-`-Archive`: When specified, the archive mailbox will be accessed (instead of the main mailbox).
+```-Archive```: When specified, the archive mailbox will be accessed (instead of the main mailbox).
 
-`-RestoreStart`: Start date (if items are older than this, they will be ignored).
+```-RestoreStart```: Start date (if items are older than this, they will be ignored).
 
-`-RestoreEnd`: End date (if items are newer than this, they will be ignored).
+```-RestoreEnd```: End date (if items are newer than this, they will be ignored).
 
-`-RestoreFromFolder`: Folder to restore from (if not specified, items are recovered from retention).  Use WellKnownFolderNames.DeletedItems to restore from Deleted Items folder.
+```-RestorePolicyTag```: Policy tag of items to restore (only items with this tag will be restored).
 
-`-RestoreToFolder`: Folder to restore to (if not specified, items are recovered based on where they were deleted from, or their item type).
+```-RestoreFromFolder```: Folder to restore from (if not specified, items are recovered from retention).  Use WellKnownFolderNames.DeletedItems to restore from Deleted Items folder.
 
-`-RestoreToFolderDefaultItemType`: If this is specified and the restore folder needs to be created, the default item type for the created folder will be as defined here.  If missing, the default will be IPF.Note.
+```-RestoreToFolder```: Folder to restore to (if not specified, items are recovered based on where they were deleted from, or their item type).
 
-`-RestoreAsCopy`: If this is specified then the item is copied back to the restore folder instead of being moved.
+```-RestoreToFolderDefaultItemType```: If this is specified and the restore folder needs to be created, the default item type for the created folder will be as defined here.  If missing, the default will be IPF.Note.
 
-`-RestoreMessageClasses`: A list of message classes that will be recovered (any not listed will be ignored, unless the parameter is missing in which case all classes are restored).
+```-RestoreAsCopy```: If this is specified then the item is copied back to the restore folder instead of being moved.
 
-`-MyEmailAddress`: If specified, any emails sent from this address will be considered as sent from the mailbox owner (can help with Sent Item matching).
+```-RestoreMessageClasses```: A list of message classes that will be recovered (any not listed will be ignored, unless the parameter is missing in which case all classes are restored).
 
-`-Exchange2007`: If accessing Exchange 2007, different logic is needed to restore, so this switch must be specified.
+```-MyEmailAddress```: If specified, any emails sent from this address will be considered as sent from the mailbox owner (can help with Sent Item matching).
 
-`-UseJunkRestoreFolder`: If specified, and the PidLidSpamOriginalFolder property is set on the message, the script will attempt to restore to that folder.
+```-Exchange2007```: If accessing Exchange 2007, different logic is needed to restore, so this switch must be specified.
 
-`-Credential`: Credentials used to authenticate with EWS (provided as `PSCredential`).  Note this will only work with Exchange on-premises.
+```-UseJunkRestoreFolder```: If specified, and the PidLidSpamOriginalFolder property is set on the message, the script will attempt to restore to that folder.
 
-`-OAuth`: when specified, will use OAuth to access the mailbox (required for Office 365 mailboxes).  MSAL is required for certificate auth.
+```-Credential```: Credentials used to authenticate with EWS (provided as `PSCredential`).  Note this will only work with Exchange on-premises.
 
-`-OAuthClientId`: The application Id as registered in Azure AD.
+```-OAuth```: when specified, will use OAuth to access the mailbox (required for Office 365 mailboxes).  MSAL is required for certificate auth.
 
-`-OAuthTenantId`: The tenant Id of the tenant being accessed.
+```-OAuthClientId```: The application Id as registered in Azure AD.
 
-`-OAuthRedirectUri`: The redirect Uri of the Azure registered application (required for delegate auth, but not app auth).
+```-OAuthTenantId```: The tenant Id of the tenant being accessed.
 
-`-OAuthSecretKey`: If using application permissions, specify the secret key OR certificate.
+```-OAuthRedirectUri```: The redirect Uri of the Azure registered application (required for delegate auth, but not app auth).
 
-`-OAuthCertificate`: If using application permissions, specify the secret key OR certificate.
+```-OAuthSecretKey```: If using application permissions, specify the secret key OR certificate.
 
-`-Impersonate`: If set, ApplicationImpersonation is used to access the mailbox(es).
+```-OAuthCertificate```: If using application permissions, specify the secret key OR certificate.
 
-`-EwsUrl`: EWS Url (if omitted, and -Office365 not specified, then autodiscover is used).
+```-Impersonate```: If set, ApplicationImpersonation is used to access the mailbox(es).
 
-`-Office365`: If set, requests are directed to Office 365 endpoint (overrides -EwsUrl).
+```-EwsUrl```: EWS Url (if omitted, and -Office365 not specified, then autodiscover is used).
 
-`-EWSManagedApiPath`: Path to managed API (if omitted, a search of standard paths is performed).
+```-Office365```: If set, requests are directed to Office 365 endpoint (overrides -EwsUrl).
 
-`-IgnoreSSLCertificate`: If set, invalid SSL certificates will be ignored and the connection made regardless.  Use with care, required for self-signed certificates.
+```-EWSManagedApiPath```: Path to managed API (if omitted, a search of standard paths is performed).
 
-`-AllowInsecureRedirection`: If set, insecure redirection will be allowed during AutoDiscover.
+```-IgnoreSSLCertificate```: If set, invalid SSL certificates will be ignored and the connection made regardless.  Use with care, required for self-signed certificates.
 
-`-LogFile`: Logs script activity to the specified file.
+```-AllowInsecureRedirection```: If set, insecure redirection will be allowed during AutoDiscover.
 
-`-FastFileLogging`: If selected, an optimised log file creator is used that should be signficantly faster (but may leave file lock applied if script is cancelled).
+```-LogFile```: Logs script activity to the specified file.
 
-`-TraceFile`: Write all EWS traffic (requests/responses/headers) to the specified file.
+```-FastFileLogging```: If selected, an optimised log file creator is used that should be signficantly faster (but may leave file lock applied if script is cancelled).
 
-`-WhatIf`: If this switch is present, actions that would be taken will be logged, but nothing will be changed.
+```-TraceFile```: Write all EWS traffic (requests/responses/headers) to the specified file.
+
+```-WhatIf```: If this switch is present, actions that would be taken will be logged, but nothing will be changed.
