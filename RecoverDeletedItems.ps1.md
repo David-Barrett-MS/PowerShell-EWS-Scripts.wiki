@@ -65,6 +65,8 @@ The above will process items in the RecoverableItems/Deletions folder of the arc
 
 ```-UseJunkRestoreFolder```: If specified, and the PidLidSpamOriginalFolder property is set on the message, the script will attempt to restore to that folder.
 
+```-BatchSize```: If more than one, move requests will be sent in batches of a maximum of this size.  Defaults to 1, try 500 for large mailbox recovery.
+
 ```-Credential```: Credentials used to authenticate with EWS (provided as `PSCredential`).  Note this will only work with Exchange on-premises.
 
 ```-OAuth```: when specified, will use OAuth to access the mailbox (required for Office 365 mailboxes).  MSAL is required for certificate auth.
