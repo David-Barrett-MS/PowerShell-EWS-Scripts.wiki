@@ -51,6 +51,8 @@ The above will process items in the RecoverableItems/Deletions folder of the arc
 
 ```-RestoreFromFolder```: Folder to restore from (if not specified, items are recovered from retention).  Use WellKnownFolderNames.DeletedItems to restore from Deleted Items folder.
 
+```-RecurseSubfolders```: If specified, subfolders of the RestoreFromFolder will also be processed.
+
 ```-RestoreToFolder```: Folder to restore to if original location cannot be determined (if not specified, default folder will be chosen dependent upon item type).
 
 ```-RestoreToFolderOverride```: If specified, all items will be restored to folder specified in -RestoreToFolder (none will be restored to original location).
