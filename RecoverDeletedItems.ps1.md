@@ -51,7 +51,11 @@ The above will process items in the RecoverableItems/Deletions folder of the arc
 
 ```-RestoreFromFolder```: Folder to restore from (if not specified, items are recovered from retention).  Use WellKnownFolderNames.DeletedItems to restore from Deleted Items folder.
 
-```-RestoreToFolder```: Folder to restore to (if not specified, items are recovered based on where they were deleted from, or their item type).
+```-RestoreToFolder```: Folder to restore to if original location cannot be determined (if not specified, default folder will be chosen dependent upon item type).
+
+```-RestoreToFolderOverride```: If specified, all items will be restored to folder specified in -RestoreToFolder (none will be restored to original location).
+
+```-SuppressDefaultFolderRestore```: If specified, any items from folders that cannot be found will not be restored.
 
 ```-RestoreToFolderDefaultItemType```: If this is specified and the restore folder needs to be created, the default item type for the created folder will be as defined here.  If missing, the default will be IPF.Note.
 
