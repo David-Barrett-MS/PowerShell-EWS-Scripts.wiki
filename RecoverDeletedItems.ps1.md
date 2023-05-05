@@ -61,6 +61,9 @@ The above will process items in the RecoverableItems/Deletions folder of the arc
 
 ```-RestoreToFolderDefaultItemType```: If this is specified and the restore folder needs to be created, the default item type for the created folder will be as defined here.  If missing, the default will be IPF.Note.
 
+```-IgnoreDrafts```: If this is specified then any items marked as draft will be ignored.
+
+
 ```-RestoreAsCopy```: If this is specified then the item is copied back to the restore folder instead of being moved.
 
 ```-RestoreMessageClasses```: A list of message classes that will be recovered (any not listed will be ignored, unless the parameter is missing in which case all classes are restored).
