@@ -109,7 +109,7 @@ The above will find and delete all rules set on public folders in an Exchange On
 
 `-ResendPrependText`: Prepends the provided text to the resent message body.
 
-`-ResendUpdatePrependTextFields`: If this switch is present, the text to be prepended will be modified per field values.  e.g. `<!-- %ORIGINALSENDER% -->` will be replaced with the original sender email.
+`-ResendUpdatePrependTextFields`: If this switch is present, the text to be prepended will be modified per field values.  e.g. `<!-- %ORIGINALSENDER% -->` will be replaced with the original sender email (other fields are `<!-- %ORIGINALRECIPIENTS% -->` and `<!-- %ORIGINALSENTTIME% -->`).
 
 `-ResendToForInReceivedHeader`: Resends the message to the recipient declared in the message Received: header (if present).
 
