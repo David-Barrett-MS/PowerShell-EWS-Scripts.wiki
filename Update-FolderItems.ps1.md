@@ -109,7 +109,7 @@ The above will find and delete all rules set on public folders in an Exchange On
 
 `-ResendPrependText`: Prepends the provided text to the resent message body.
 
-`-ResendUpdatePrependTextFields`: If this switch is present, the text to be prepended will be modified per field values.  e.g. <!-- %ORIGINALSENDER% --> will be replaced with the original sender email.
+`-ResendUpdatePrependTextFields`: If this switch is present, the text to be prepended will be modified per field values.  e.g. `<!-- %ORIGINALSENDER% -->` will be replaced with the original sender email.
 
 `-ResendToForInReceivedHeader`: Resends the message to the recipient declared in the message Received: header (if present).
 
@@ -119,7 +119,7 @@ The above will find and delete all rules set on public folders in an Exchange On
 
 `-HardDelete`: When used with -Delete (has no effect otherwise), forces a hard delete of the item(s).
 
-`-SearchFilter`: If specified, only items that match the given AQS filter will be moved (see [https://docs.microsoft.com/en-us/exchange/client-developer/exchange-web-services/how-to-perform-an-aqs-search-by-using-ews-in-exchange](https://docs.microsoft.com/en-us/exchange/client-developer/exchange-web-services/how-to-perform-an-aqs-search-by-using-ews-in-exchange)).
+`-SearchFilter`: If specified, only items that match the given AQS filter will be moved (see [https://learn.microsoft.com/en-us/exchange/client-developer/exchange-web-services/how-to-perform-an-aqs-search-by-using-ews-in-exchange](https://learn.microsoft.com/en-us/exchange/client-developer/exchange-web-services/how-to-perform-an-aqs-search-by-using-ews-in-exchange)).
 
 `-RecipientsNotFromDomains`: If specified, only items that have recipients not from the listed domains will be matched.
 
