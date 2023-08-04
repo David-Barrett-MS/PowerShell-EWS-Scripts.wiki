@@ -4,7 +4,7 @@
 
 The below examples assume that the Azure AD application registration details have been stored in PowerShell variables e.g.
 ```PowerShell
-$SourceMailbox = "mailbox@domain.com"
+$Mailbox = "mailbox@domain.com"
 $clientId = "Application Id"
 $tenantId = "Tenant Id"
 $secretKey = "Secret key" # App only auth
