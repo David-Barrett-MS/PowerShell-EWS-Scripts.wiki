@@ -11,7 +11,7 @@ $secretKey = "Secret key" # App only auth
 $redirectUrl = "http://localhost/" # Delegate auth
 ```
 
-## Examples
+# Examples
 
 The examples are targeted at Exchange Online unless otherwise specified.
 
