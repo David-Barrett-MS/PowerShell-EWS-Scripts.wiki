@@ -77,6 +77,17 @@ The above will find all email messages (items of message class IPM.Note) that we
 
 The above will find and delete all rules set on public folders in an Exchange On-premises environment.  Note that the authenticating account must have Owner rights over all the public folders for this to work.
 
+
+## Example 10 - delete Outlook autocomplete cache from on-premises mailbox
+```
+$c = Get-Credential # Authenticate as user with ApplicationImpersonation permissions to target mailbox
+$Mailbox = "1@e19.local"
+.\Update-FolderItems.ps1 -Credential $c -Mailbox $Mailbox -FolderPath "WellKnownFolderName.Inbox" -AssociatedItems -EwsUrl "https://e1.e19.local/EWS/Exchange.asmx" -PropertiesMustMatch @{"0x001A001F" = "IPM.Configuration.Autocomplete"} -Impersonate -Delete -HardDelete
+```
+
+This will delete the Outlook autocomplete cache from the mailbox (equivalent to starting Outlook with /CleanAutoCompleteCache switch).
+
+
 # Parameters
 
 `-Mailbox`: Specifies the source mailbox (from which items will be moved/copied).
