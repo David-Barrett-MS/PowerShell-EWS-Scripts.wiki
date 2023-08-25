@@ -10,7 +10,10 @@ To be able to successfully use any of the scripts in this repository against Exc
 
 `-OAuthSecretKey`: Secret key to be used when obtaining access token (as generated in Azure AD).  If this is specified, then application permissions are requested and no user log-on will be required.  You will also need to use -Impersonate switch with this OAuth flow (as the application uses impersonation to access the mailboxes).
 
-`-OAuthCertificate`: The OAuth certificate to be used when obtaining access token (this flow requires access to the private key of the certificate uploaded to Azure AD).  Application permissions are requested in this scenario.  You can obtain a certificate from your own certificate store using the thumbprint: Get-Item Cert:\CurrentUser\My\50B510B4AE120D9B0EE3F059B6DD494469CD6D3B.
+`-OAuthCertificate`: The OAuth certificate to be used when obtaining access token (this flow requires access to the private key of the certificate uploaded to Azure AD).  Application permissions are requested in this scenario.  You can obtain a certificate from your own certificate store using the thumbprint:
+``` PowerShell
+Get-Item Cert:\CurrentUser\My\50B510B4AE120D9B0EE3F059B6DD494469CD6D3B.
+```
 
 The scripts require no external libraries to use OAuth except when using certificate authentication.  In that case, the scripts require [MSAL](https://learn.microsoft.com/en-us/azure/active-directory/develop/msal-overview) (just place the current version of the MSAL library in the same folder as the script if you need to use certificate authentication).
 
