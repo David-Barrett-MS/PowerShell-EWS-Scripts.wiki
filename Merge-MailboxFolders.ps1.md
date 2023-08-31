@@ -10,7 +10,7 @@ $SourceMailbox = "mailbox@domain.com"
 $clientId = "Application Id"
 $tenantId = "Tenant Id"
 $secretKey = "Secret key" # App only auth
-$redirectUrl = "http://localhost/" # Delegate auth
+$redirectUrl = "http://localhost/code" # Delegate auth
 ```
 
 ## Example 1
