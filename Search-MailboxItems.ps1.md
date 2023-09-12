@@ -2,7 +2,7 @@
 
 This script allows you to search a mailbox for messages and by default will write the items to the pipeline.  This allows the messages to be collected into a PowerShell variable and queried.  While primarily for searching messages and returning the results, the script can also delete any matched items or update the message class (e.g. change it from IPM.Note.Custom back to IPM.Note).  If no folders are specified (using the appropriate parameters), then the Inbox will be processed.
 
-To make bulk changes to items (which includes delete), please use the [Update-FolderItems.ps1](Update-FolderItems.ps1.md) script.
+To make bulk changes to items (which includes delete), please use the [Update-FolderItems.ps1](Update-FolderItems.ps1.md) script.  Also note that the [Search-Mailbox](https://learn.microsoft.com/en-us/powershell/module/exchange/search-mailbox?view=exchange-ps) cmdlet can also search and delete (and can search on recipients, which this script doesn't implement).
 
 The below examples assume that the Azure AD application registration details have been stored in PowerShell variables e.g.
 ```PowerShell
