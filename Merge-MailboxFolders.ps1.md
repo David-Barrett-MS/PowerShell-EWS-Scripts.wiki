@@ -5,7 +5,8 @@
 Version 1.2.8 and above work with both PowerShell 5 and PowerShell 7 (tested against 7.3.4).  Earlier versions only work with PowerShell 5.
 
 The below examples assume that the Azure AD application registration details have been stored in PowerShell variables e.g.
-```PowerShell
+
+```powershell
 $SourceMailbox = "mailbox@domain.com"
 $clientId = "Application Id"
 $tenantId = "Tenant Id"
@@ -13,52 +14,49 @@ $secretKey = "Secret key" # App only auth
 $redirectUrl = "http://localhost/code" # Delegate auth
 ```
 
-## Example 1
-```
+## Examples
+
+### Example 1: restore Inbox items to primary mailbox from archive (EXO)
+
+```powershell
 .\Merge-MailboxFolder.ps1 -SourceMailbox $SourceMailbox -SourceArchive -MergeFolderList @{"WellKnownFolderName.Inbox"= "Inbox"} -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl
 ```
 
-The above will move all items from the archive mailbox Inbox to the primary mailbox Inbox for the specified user.  Only the Inbox will be processed (no subfolders).  Use `-CreateTargetFolder -ProcessSubfolders` to move the folder tree.
+Note: Only the Inbox will be processed (no subfolders).  Use `-CreateTargetFolder -ProcessSubfolders` to move the folder tree.
 
-## Example 2
-```
+### Example 2: move all Inbox items from primary mailbox to archive (EXO)
+
+```powershell
 .\Merge-MailboxFolder.ps1 -SourceMailbox $SourceMailbox -TargetArchive -MergeFolderList @{"Inbox" = "WellKnownFolderName.Inbox"} -CreateTargetFolder -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl
 ```
 
-The above will move all items from the primary mailbox Inbox to the archive Inbox for the specified mailbox.  Only the Inbox will be processed.
+### Example 3: move Inbox and subfolders from primary mailbox to archive (EXO)
 
-## Example 3
-```
+```powershell
 .\Merge-MailboxFolder.ps1 -SourceMailbox $SourceMailbox -TargetArchive -MergeFolderList @{"Inbox"= "WellKnownFolderName.Inbox"} -ProcessSubfolders -CreateTargetFolder -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl
 ```
 
-The above will move all items from the primary mailbox Inbox to the archive mailbox Inbox for the specified mailbox.  Subfolders will be processed and folders created as necessary.
+### Example 4: move Inbox and Sent Items (including subfolders) from primary mailbox to archive (EXO)
 
-## Example 4
-```
+```powershell
 .\Merge-MailboxFolder.ps1 -SourceMailbox $SourceMailbox -TargetArchive -MergeFolderList @{"Inbox"= "WellKnownFolderName.Inbox"; "Sent Items"= "WellKnownFolderName.SentItems"} -ProcessSubfolders -CreateTargetFolder -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl
 ```
 
-The above will move all items from the primary mailbox Inbox and Sent Items folders to the same folder in the archive mailbox.  Subfolders will be processed and folders created as necessary.
+### Example 5: move Inbox and Sent Items (including subfolders) from archive mailbox to primary, with exclusions (EXO)
 
-## Example 5
-```
+```powershell
 .\Merge-MailboxFolder.ps1 -SourceMailbox $SourceMailbox -SourceArchive -MergeFolderList @{"WellKnownFolderName.Inbox"= "Inbox"; "WellKnownFolderName.SentItems"= "Sent Items"} -ExcludeFolderList @("\Inbox\2018","\Inbox\2019") -ProcessSubfolders -CreateTargetFolder -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl
 ```
 
-The above will move all items from the Inbox and Sent Items folders located in the user's archive mailbox back to the primary mailbox Inbox and Sent Items.  It excludes two Inbox folders.  Subfolders will be processed and folders created in the primary mailbox as necessary.
-OAuth is used to log on to the mailbox (which will show an auth prompt to the user).  Note that ApplicationImpersonation permissions will not work for this scenario (i.e. even if the authenticating user has impersonation rights to other mailboxes, they will not be able to access them using those rights as the application is already impersonating the user).
+### Example 6: restore all items to primary mailbox from archive (Exchange on-premises)
 
-## Example 6
-```
-.\Merge-MailboxFolder.ps1 -SourceMailbox $SourceMailbox -SourceArchive -MergeFolderList @{"WellKnownFolderName.Inbox"= "Inbox"; "WellKnownFolderName.SentItems"= "Sent Items"} -ExcludeFolderList @("\Inbox\2018","\Inbox\2019") -ProcessSubfolders -CreateTargetFolder -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthCertificate ( Get-Item Cert:\CurrentUser\My\50B510B4AE120D9B0EE3F059B6DD494469CD6D3B) -Impersonate
+```powershell
+.\Merge-MailboxFolder.ps1 -SourceMailbox $SourceMailbox -SourceArchive -ProcessSubfolders -CreateTargetFolder -Credential (Get-Credential) -EwsUrl "https://e1.e19.local/EWS/Exchange.asmx"
 ```
 
-The above will move all items from the Inbox and Sent Items folders located in the user's archive mailbox back to the primary mailbox Inbox and Sent Items.  It excludes two Inbox folders.  Subfolders will be processed and folders created in the primary mailbox as necessary.
-OAuth is used to log-on to the mailbox, and it uses the specified application which has been registered in the specified tenant (this would be a registration in the tenant in which the script needs to run, with full_access_as_app permissions granted/consented).  Certificate authentication is used, and the certificate is retrieved from the user's personal certificate store.
+Note: the user will be prompted to enter the credentials to the mailbox.
 
-
-# Parameters
+## Parameters
 
 `-SourceMailbox`: Specifies the source mailbox (from which items will be moved/copied).
 
@@ -78,7 +76,7 @@ OAuth is used to log-on to the mailbox, and it uses the specified application wh
 
 `-IncludedMessageClasses`: A list of message classes to be processed.  Any that don't match will be ignored.
 
-`-SearchFilter`: If specified, only items that match the given AQS filter will be moved (see [https://msdn.microsoft.com/EN-US/library/dn579420(v=exchg.150).aspx](https://msdn.microsoft.com/EN-US/library/dn579420(v=exchg.150).aspx)).
+`-SearchFilter`: If specified, only items that match the given AQS filter will be moved (see [Perform an AQS search by using EWS in Exchange](https://learn.microsoft.com/exchange/client-developer/exchange-web-services/how-to-perform-an-aqs-search-by-using-ews-in-exchange).
 
 `-OnlyItemsCreatedBefore`: If specified, only items that were created before the specified date will be processed (useful for archiving).
 
