@@ -16,7 +16,7 @@ $redirectUrl = "http://localhost/code" # Delegate auth
 
 ## Examples
 
-### Example 1: restore Inbox items to primary mailbox from archive (EXO)
+### Restore Inbox items to primary mailbox from archive (EXO)
 
 ```powershell
 .\Merge-MailboxFolder.ps1 -SourceMailbox $SourceMailbox -SourceArchive -MergeFolderList @{"WellKnownFolderName.Inbox"= "Inbox"} -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl
@@ -24,31 +24,31 @@ $redirectUrl = "http://localhost/code" # Delegate auth
 
 Note: Only the Inbox will be processed (no subfolders).  Use `-CreateTargetFolder -ProcessSubfolders` to move the folder tree.
 
-### Example 2: move all Inbox items from primary mailbox to archive (EXO)
+### Move all Inbox items from primary mailbox to archive (EXO)
 
 ```powershell
 .\Merge-MailboxFolder.ps1 -SourceMailbox $SourceMailbox -TargetArchive -MergeFolderList @{"Inbox" = "WellKnownFolderName.Inbox"} -CreateTargetFolder -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl
 ```
 
-### Example 3: move Inbox and subfolders from primary mailbox to archive (EXO)
+### Move Inbox and subfolders from primary mailbox to archive (EXO)
 
 ```powershell
 .\Merge-MailboxFolder.ps1 -SourceMailbox $SourceMailbox -TargetArchive -MergeFolderList @{"Inbox"= "WellKnownFolderName.Inbox"} -ProcessSubfolders -CreateTargetFolder -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl
 ```
 
-### Example 4: move Inbox and Sent Items (including subfolders) from primary mailbox to archive (EXO)
+### Move Inbox and Sent Items (including subfolders) from primary mailbox to archive (EXO)
 
 ```powershell
 .\Merge-MailboxFolder.ps1 -SourceMailbox $SourceMailbox -TargetArchive -MergeFolderList @{"Inbox"= "WellKnownFolderName.Inbox"; "Sent Items"= "WellKnownFolderName.SentItems"} -ProcessSubfolders -CreateTargetFolder -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl
 ```
 
-### Example 5: move Inbox and Sent Items (including subfolders) from archive mailbox to primary, with exclusions (EXO)
+### Move Inbox and Sent Items (including subfolders) from archive mailbox to primary, with exclusions (EXO)
 
 ```powershell
 .\Merge-MailboxFolder.ps1 -SourceMailbox $SourceMailbox -SourceArchive -MergeFolderList @{"WellKnownFolderName.Inbox"= "Inbox"; "WellKnownFolderName.SentItems"= "Sent Items"} -ExcludeFolderList @("\Inbox\2018","\Inbox\2019") -ProcessSubfolders -CreateTargetFolder -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl
 ```
 
-### Example 6: restore all items to primary mailbox from archive (Exchange on-premises)
+### Restore all items to primary mailbox from archive (Exchange on-premises)
 
 ```powershell
 .\Merge-MailboxFolder.ps1 -SourceMailbox $SourceMailbox -SourceArchive -ProcessSubfolders -CreateTargetFolder -Credential (Get-Credential) -EwsUrl "https://e1.e19.local/EWS/Exchange.asmx"
