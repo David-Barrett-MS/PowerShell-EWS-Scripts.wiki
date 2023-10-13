@@ -21,7 +21,7 @@ $credential = Get-Credential # Collect credentials that the script will use when
 $ewsUrl = "https://e1.e19.local/EWS/Exchange.asmx"
 ```
 
-### Example: Export appointments from on-premises mailbox
+### Export appointments from on-premises mailbox
 
 ```PowerShell
 .\Search-Appointments.ps1 -Mailbox $Mailbox -Credential $credential -EwsUrl $ewsUrl -ExportCSV "c:\temp\appointments.csv"
@@ -29,7 +29,7 @@ $ewsUrl = "https://e1.e19.local/EWS/Exchange.asmx"
 
 The above will export all calendar items to the specified file in CSV format.  These fields are currently exported: Mailbox, Subject, Sent, Received, Organizer, Start, End, IsAllDay, AppointmentType.
 
-### Example: Export appointments from multiple on-premises mailboxes
+### Export appointments from multiple on-premises mailboxes
 
 ```powershell
 $mailboxes = @("1@domain.com", "2@domain.com")
