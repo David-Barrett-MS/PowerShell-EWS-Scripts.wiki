@@ -24,10 +24,21 @@ $ewsUrl = "https://e1.e19.local/EWS/Exchange.asmx"
 ### Example: Export appointments from on-premises mailbox
 
 ```PowerShell
-.\Search-Appointments.ps1 -Mailbox $Mailbox -Credential $cred -EwsUrl $ewsUrl -ExportCSV "c:\temp\apointments.csv"
+.\Search-Appointments.ps1 -Mailbox $Mailbox -Credential $credential -EwsUrl $ewsUrl -ExportCSV "c:\temp\appointments.csv"
 ```
 
 The above will export all calendar items to the specified file in CSV format.  These fields are currently exported: Mailbox, Subject, Sent, Received, Organizer, Start, End, IsAllDay, AppointmentType.
+
+### Example: Export appointments from multiple on-premises mailboxes
+
+```powershell
+$mailboxes = @("1@domain.com", "2@domain.com")
+foreach ($mailbox in $mailboxes) {
+    .\Search-Appointments.ps1 -Mailbox $Mailbox -Credential $credential -EwsUrl $ewsUrl -ExportCSV "c:\temp\$mailbox appointments.csv" -Impersonate
+}
+```
+
+The above will export all calendar items from the two specified mailboxes, creating a new CSV file for each.
 
 ## Parameters
 
