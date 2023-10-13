@@ -14,6 +14,10 @@ $secretKey = "Secret key" # App only auth
 $redirectUrl = "http://localhost/code" # Delegate auth
 ```
 
+<details>
+
+<summary>Examples</summary>
+
 ## Examples
 
 ### Restore Inbox items to primary mailbox from archive (EXO)
@@ -55,6 +59,12 @@ Note: Only the Inbox will be processed (no subfolders).  Use `-CreateTargetFolde
 ```
 
 Note: the user will be prompted to enter the credentials to the mailbox.
+
+</details>
+
+<details>
+
+<summary>Parameters</summary>
 
 ## Parameters
 
@@ -149,3 +159,5 @@ Note: the user will be prompted to enter the credentials to the mailbox.
 `-TraceFile`: Write all EWS traffic (requests/responses/headers) to the specified file.
 
 `-BatchSize`: Batch size (number of items batched into one EWS request) - this will be decreased if throttling is detected.
+
+</details>

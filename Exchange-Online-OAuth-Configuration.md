@@ -1,3 +1,5 @@
+# Exchange Online OAuth Configuration
+
 To be able to successfully use any of the scripts in this repository against Exchange Online, you must set up an application registration in your tenant with the relevant access and permissions.  The application information can then be passed to the relevant script using the -OAuth parameters.  The OAuth parameters are common across all the scripts:
 
 `-OAuth`: this switch must be included to enable OAuth for the script.
@@ -11,6 +13,7 @@ To be able to successfully use any of the scripts in this repository against Exc
 `-OAuthSecretKey`: Secret key to be used when obtaining access token (as generated in Azure AD).  If this is specified, then application permissions are requested and no user log-on will be required.  You will also need to use -Impersonate switch with this OAuth flow (as the application uses impersonation to access the mailboxes).
 
 `-OAuthCertificate`: The OAuth certificate to be used when obtaining access token (this flow requires access to the private key of the certificate uploaded to Azure AD).  Application permissions are requested in this scenario.  You can obtain a certificate from your own certificate store using the thumbprint:
+
 ``` PowerShell
 Get-Item Cert:\CurrentUser\My\50B510B4AE120D9B0EE3F059B6DD494469CD6D3B.
 ```
@@ -19,7 +22,7 @@ The scripts require no external libraries to use OAuth except when using certifi
 
 ## Configuring the application
 
-The full guidance for registering an application in Azure AD for it to be able to access mailboxes using EWS is documented here: https://learn.microsoft.com/en-us/exchange/client-developer/exchange-web-services/how-to-authenticate-an-ews-application-by-using-oauth#register-your-application
+The full guidance for registering an application in Azure AD for it to be able to access mailboxes using EWS is documented here: [Register Your Application](https://learn.microsoft.com/en-us/exchange/client-developer/exchange-web-services/how-to-authenticate-an-ews-application-by-using-oauth#register-your-application)
 
 The below guide gives the steps to register an application for use with scripts in this repository using application access with secret key (the steps were taken from the above article, but I've included the specific requirements for the scripts).
 
@@ -36,7 +39,6 @@ The below guide gives the steps to register an application for use with scripts 
     - For **Redirect URI**, change the dropdown to **Public client (mobile & desktop)** and set the value to `http://localhost/code`.
 
 1. Choose **Register**. On the next page, copy the values of the **Application (client) ID** and **Directory (tenant) ID** and save them - these become the values for the `-OAuthClientId` and `-OAuthTenantId` parameters respectively when calling the script.
-
 
 ### Configure application permissions
 
@@ -62,7 +64,6 @@ The below guide gives the steps to register an application for use with scripts 
 
 1. Select **Grant admin consent for org** and accept the consent dialog.
 
-
 ### Configure secret key
 
 1. Select **Certificates & Secrets** in the left-hand navigation under **Manage**.
@@ -71,11 +72,11 @@ The below guide gives the steps to register an application for use with scripts 
 
 1. Copy the **Value** of the newly added client secret and store it securely.  This will be the value that is passed to the `-OAuthSecretKey` parameter when calling a script.
 
-### Calling the script
+## Calling the script
 
 Once the above steps are completed, you should be able to test the appropriate script.  For example, to use the above details with the Remove-DuplicateItems.ps1 script, you would use the following command from PowerShell:
 
-```
+``` PowerShell
 .\Remove-DuplicateItems.ps1 -Mailbox 1@demonmaths.co.uk -Office365 -RecurseFolders -MatchEntireMailbox -OAuth -OAuthClientId f61d7821-7aaf-4d24-b34f-ca50528bcc7b -OAuthTenantId fc69f6a8-90cd-4047-977d-0c768925b8ec -OAuthSecretKey xx -Impersonate -WhatIf
 ```
 
