@@ -5,6 +5,7 @@ This script allows you to search a mailbox for messages and by default will writ
 To make bulk changes to items (which includes delete), please use the [Update-FolderItems.ps1](Update-FolderItems.ps1.md) script.  Also note that the [Search-Mailbox](https://learn.microsoft.com/en-us/powershell/module/exchange/search-mailbox?view=exchange-ps) cmdlet can also search and delete (and can search on recipients, which this script doesn't implement).
 
 The below examples assume that the Azure AD application registration details have been stored in PowerShell variables e.g.
+
 ```PowerShell
 $Mailbox = "mailbox@domain.com"
 $clientId = "Application Id"
@@ -12,28 +13,31 @@ $tenantId = "Tenant Id"
 $secretKey = "Secret key" # App only auth
 ```
 
-## Example 1
-```
+## Examples
+
+### Change all Inbox items of message class IPM.Note.Custom to IPM.Note (EXO)
+
+```PowerShell
 .\Search-MailboxItems.ps1 -Mailbox $Mailbox -MessageClass "IPM.Note.Custom" -NewMessageClass "IPM.Note" -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId
 ```
 
 The above will search for all items in the Inbox of message class IPM.Note.Custom and change them to IPM.Note.
 
-## Example 2
-```
+### Collect a list of all items of class IPM.Note.Custom (EXO)
+
+```PowerShell
 $customItems = .\Search-MailboxItems.ps1 -Mailbox $Mailbox -IncludeFolderList @("WellKnownFolderName.MsgFolderRoot") -ProcessSubfolders -MessageClass "IPM.Note.Custom" -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId
 ```
 
 The above will search for all IPM.Note.Custom items in the whole mailbox and pipes the matches to a PowerShell variable.
 
-
-# Parameters
+## Parameters
 
 `-Mailbox`: Specifies the mailbox to be accessed..
 
 `-Archive`: If this switch is specified, items will be searched for in the archive mailbox (otherwise, the main mailbox is searched).
 
-`-AssociatedItemsOnly`: If this switch is specified, only associated items will be searched (https://learn.microsoft.com/en-us/exchange/client-developer/web-service-reference/finditem#traversal-attribute-values).
+`-AssociatedItemsOnly`: If this switch is specified, only associated items will be searched (see [Traversal Attribute Values](https://learn.microsoft.com/en-us/exchange/client-developer/web-service-reference/finditem#traversal-attribute-values)).
 
 `-ProcessSubfolders`: If this switch is specified, then subfolders of any specified folder will also be searched.
 
@@ -71,7 +75,7 @@ The above will search for all IPM.Note.Custom items in the whole mailbox and pip
 
 `-OAuthTenantId`: The tenant Id in which the application is registered.  If missing, application is assumed to be multi-tenant and the common log-in URL will be used.
 
-`-OAuthRedirectUri`: The redirect Uri of the Azure registered application (defaults to http://localhost/code).
+`-OAuthRedirectUri`: The redirect Uri of the Azure registered application (defaults to `http://localhost/code`).
 
 `-OAuthSecretKey`: Secret key to be used when obtaining access token.  If this is specified, then application permissions are requested and no user log-on will be required.
 

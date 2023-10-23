@@ -98,7 +98,7 @@ The above will export all calendar items from the two specified mailboxes, creat
 
 `-OAuthTenantId`: The tenant Id in which the application is registered.  If missing, application is assumed to be multi-tenant and the common log-in URL will be used.
 
-`-OAuthRedirectUri`: The redirect Uri of the Azure registered application (defaults to http://localhost/code).
+`-OAuthRedirectUri`: The redirect Uri of the Azure registered application (defaults to `http://localhost/code`).
 
 `-OAuthSecretKey`: Secret key to be used when obtaining access token.  If this is specified, then application permissions are requested and no user log-on will be required.
 
