@@ -18,12 +18,17 @@ $redirectUrl = "http://localhost/" # Delegate auth
 
 </summary>
 
-The examples are targeted at Exchange Online unless otherwise specified.
+<details>
+<summary>
+
+### Exchange Online
+
+</summary>
 
 <details>
 <summary>
 
-#### Accept all pending meeting requests that don't have a conflict, and decline those that do (EXO)
+#### Accept all pending meeting requests that don't have a conflict, and decline those that do
 
 </summary>
 
@@ -37,7 +42,7 @@ The above will process any pending calendar invitations in the specified mailbox
 <details>
 <summary>
 
-#### Accept all pending meeting requests that don't have a conflict, replacing the subject of accepted meeting with Organiser name (EXO)
+#### Accept all pending meeting requests that don't have a conflict, replacing the subject of accepted meeting with Organiser name
 
 </summary>
 
@@ -51,7 +56,7 @@ The above will process any pending calendar invitations in the specified mailbox
 <details>
 <summary>
 
-### Remove contact photos from all contacts (EXO)
+#### Remove contact photos from all contacts
 
 </summary>
 
@@ -65,7 +70,7 @@ The above will remove any contact photos from items in the Contacts folder of th
 <details>
 <summary>
 
-### Update PR_SENSITIVITY and PR_RECIPIENT_REASSIGNMENT_PROHIBITED (EXO)
+#### Update PR_SENSITIVITY and PR_RECIPIENT_REASSIGNMENT_PROHIBITED
 
 </summary>
 
@@ -79,7 +84,7 @@ The above will search for any items that have PR_SENSITIVITY (MAPI property 0x00
 <details>
 <summary>
 
-### List all items that have a specific retention policy applied (EXO)
+#### List all items that have a specific retention policy applied
 
 </summary>
 
@@ -94,7 +99,7 @@ The above will search for any items that have a retention policy applied (they h
 <details>
 <summary>
 
-### Delete the autocomplete cache from a mailbox (EXO)
+#### Delete the autocomplete cache from a mailbox
 
 </summary>
 
@@ -109,7 +114,7 @@ The above will delete the AutoComplete cache message from a mailbox (which will 
 <details>
 <summary>
 
-### Delete all messages where any recipient is not from one of the listed domains (EXO)
+#### Delete all messages where any recipient is not from one of the listed domains
 
 </summary>
 
@@ -123,7 +128,7 @@ The above will delete (if `-WhatIf` is removed) any message that has a recipient
 <details>
 <summary>
 
-### Retrieve all messages where recipients are not from specific domains (EXO)
+#### Retrieve all messages where recipients are not from specific domains
 
 </summary>
 ```powershell
@@ -137,7 +142,7 @@ The above will retrieve all messages (it searches the whole mailbox) that have r
 <details>
 <summary>
 
-### Resend messages (EXO)
+#### Resend messages
 
 </summary>
 ```powershell
@@ -150,7 +155,7 @@ The above will process the folder \Inbox\Resend and resend any items found withi
 <details>
 <summary>
 
-### Delete IPM.Note items create before a specific date (EXO)
+#### Delete IPM.Note items create before a specific date
 
 </summary>
 ```powershell
@@ -159,11 +164,19 @@ The above will process the folder \Inbox\Resend and resend any items found withi
 
 The above will find all email messages (items of message class IPM.Note) that were created before 1/1/2020 and delete them (if `-WhatIf` is removed).
 </details>
+</details>
 
 <details>
 <summary>
 
-### Delete all rules set on public folders in Exchange on-premises
+### Exchange On-premises
+
+</summary>
+
+<details>
+<summary>
+
+#### Delete all rules set on public folders
 
 </summary>
 
@@ -177,7 +190,7 @@ The above will find and delete all rules set on public folders in an Exchange On
 <details>
 <summary>
 
-### Delete Outlook autocomplete cache from on-premises mailbox
+#### Delete Outlook autocomplete cache
 
 </summary>
 
@@ -188,6 +201,8 @@ $Mailbox = "1@e19.local"
 ```
 
 This will delete the Outlook autocomplete cache from the mailbox (equivalent to starting Outlook with /CleanAutoCompleteCache switch).
+</details>
+
 </details>
 
 </details>
