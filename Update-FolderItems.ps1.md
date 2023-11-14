@@ -125,9 +125,11 @@ This will delete the Outlook autocomplete cache from the mailbox (equivalent to 
 
 <details>
 
-<summary>Parameters</summary>
+<summary>
 
 ## Parameters
+
+</summary>
 
 `-Mailbox`: Specifies the source mailbox (from which items will be moved/copied).
 
