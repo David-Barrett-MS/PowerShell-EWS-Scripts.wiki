@@ -13,9 +13,11 @@ $redirectUrl = "http://localhost/" # Delegate auth
 
 <details>
 
-<summary>Examples</summary>
+<summary>
 
 ## Examples
+
+</summary>
 
 The examples are targeted at Exchange Online unless otherwise specified.
 
