@@ -27,6 +27,14 @@ The examples are targeted at Exchange Online unless otherwise specified.
 
 The above will process any pending calendar invitations in the specified mailbox and accept any that have no conflicts (any others will be declined).  Certificate authentication is used in this example.
 
+### Accept all pending meeting requests that don't have a conflict, replcaing subject of accepted meeting with Organiser name (EXO)
+
+```powershell
+.\Update-FolderItems.ps1 -Mailbox $Mailbox -FolderPath "WellKnownFolderName.Inbox" -AcceptCalendarInvite -DeclineCalendarInviteIfConflict -DeleteSubject -AddOrganizerToSubject -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientIdAppPermissions -OAuthCertificate $certificate
+```
+
+The above will process any pending calendar invitations in the specified mailbox and accept any that have no conflicts (any others will be declined).  Certificate authentication is used in this example.
+
 ### Remove contact photos from all contacts (EXO)
 
 ```powershell
@@ -138,6 +146,10 @@ This will delete the Outlook autocomplete cache from the mailbox (equivalent to 
 `-AcceptCalendarInvite`: Accepts any matching appointment requests.
 
 `-DeclineCalendarInviteIfConflict`: Performs a check for conflicts before accepting a meeting (if there is a conflict, the meeting will be declined).  Must be used with -AcceptCalendarInvite.
+
+`-DeleteSubject`: If specified, the subject is removed from the appointment (only for the accepted meeting).
+
+`-AddOrganizerToSubject`: If specified, the organizer is appended to the appointment subject (only for the accepted meeting).
 
 `-DeclineCalendarInvite`: Declines any matching appointment requests.
 
