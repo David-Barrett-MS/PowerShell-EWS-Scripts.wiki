@@ -15,6 +15,14 @@ $redirectUrl = "http://localhost/" # Delegate auth
 
 The examples are targeted at Exchange Online unless otherwise specified.
 
+### Accept all pending meeting requests that don't have a conflict, and decline those that do (EXO)
+
+```powershell
+.\Update-FolderItems.ps1 -Mailbox $Mailbox -FolderPath "WellKnownFolderName.Inbox" -AcceptCalendarInvite -DeclineCalendarInviteIfConflict -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientIdAppPermissions -OAuthCertificate $certificate
+```
+
+The above will process any pending calendar invitations in the specified mailbox and accept any that have no conflicts (any others will be declined).  Certificate authentication is used in this example.
+
 ### Remove contact photos from all contacts (EXO)
 
 ```powershell
@@ -116,6 +124,12 @@ This will delete the Outlook autocomplete cache from the mailbox (equivalent to 
 `-AddItemProperties`: Adds the given property(ies) to the item(s) (must be supplied as hash table @{}).
 
 `-DeleteItemProperties`: Deletes the given property(ies) from the item(s).
+
+`-AcceptCalendarInvite`: Accepts any matching appointment requests.
+
+`-DeclineCalendarInviteIfConflict`: Performs a check for conflicts before accepting a meeting (if there is a conflict, the meeting will be declined).  Must be used with -AcceptCalendarInvite.
+
+`-DeclineCalendarInvite`: Declines any matching appointment requests.
 
 `-MarkAsRead`: Marks the item(s) as read.
 
