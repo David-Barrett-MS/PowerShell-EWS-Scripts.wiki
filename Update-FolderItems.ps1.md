@@ -11,6 +11,10 @@ $secretKey = "Secret key" # App only auth
 $redirectUrl = "http://localhost/" # Delegate auth
 ```
 
+<details>
+
+<summary>Examples</summary>
+
 ## Examples
 
 The examples are targeted at Exchange Online unless otherwise specified.
@@ -106,6 +110,12 @@ $Mailbox = "1@e19.local"
 ```
 
 This will delete the Outlook autocomplete cache from the mailbox (equivalent to starting Outlook with /CleanAutoCompleteCache switch).
+
+</details>
+
+<details>
+
+<summary>Parameters</summary>
 
 ## Parameters
 
@@ -218,3 +228,5 @@ This will delete the Outlook autocomplete cache from the mailbox (equivalent to 
 `-TraceFile`: Write all EWS traffic (requests/responses/headers) to the specified file.
 
 `-WhatIf`: If set, no changes will be made to the target mailbox (but actions that would be taken will be logged).
+
+</details>
