@@ -14,7 +14,7 @@ This script can be used to create lists of mailboxes, each list containing a spe
 
 ### [RecoverDeletedItems.ps1](/David-Barrett-MS/PowerShell-EWS-Scripts/wiki/RecoverDeletedItems.ps1)
 
-This script can be used to restore deleted item (from Deleted Items folder or Recoverable Items).  There are various options for restoration including restore to last known folder and/or to default folders based on item type.
+This script can be used to restore deleted items (from Deleted Items folder or Recoverable Items).  There are various options for restoration including restore to last known folder and/or to default folders based on item type.
 
 ### [Remove-DuplicateItems.ps1](/David-Barrett-MS/PowerShell-EWS-Scripts/wiki/Remove-DuplicateItems.ps1)
 
