@@ -23,7 +23,7 @@ The examples are targeted at Exchange Online unless otherwise specified.
 <details>
 <summary>
 
-### Accept all pending meeting requests that don't have a conflict, and decline those that do (EXO)
+#### Accept all pending meeting requests that don't have a conflict, and decline those that do (EXO)
 
 </summary>
 
@@ -37,7 +37,7 @@ The above will process any pending calendar invitations in the specified mailbox
 <details>
 <summary>
 
-### Accept all pending meeting requests that don't have a conflict, replacing the subject of accepted meeting with Organiser name (EXO)
+#### Accept all pending meeting requests that don't have a conflict, replacing the subject of accepted meeting with Organiser name (EXO)
 
 </summary>
 
