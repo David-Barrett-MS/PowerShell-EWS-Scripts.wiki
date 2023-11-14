@@ -27,13 +27,13 @@ The examples are targeted at Exchange Online unless otherwise specified.
 
 The above will process any pending calendar invitations in the specified mailbox and accept any that have no conflicts (any others will be declined).  Certificate authentication is used in this example.
 
-### Accept all pending meeting requests that don't have a conflict, replcaing subject of accepted meeting with Organiser name (EXO)
+### Accept all pending meeting requests that don't have a conflict, replacing the subject of accepted meeting with Organiser name (EXO)
 
 ```powershell
 .\Update-FolderItems.ps1 -Mailbox $Mailbox -FolderPath "WellKnownFolderName.Inbox" -AcceptCalendarInvite -DeclineCalendarInviteIfConflict -DeleteSubject -AddOrganizerToSubject -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientIdAppPermissions -OAuthCertificate $certificate
 ```
 
-The above will process any pending calendar invitations in the specified mailbox and accept any that have no conflicts (any others will be declined).  Certificate authentication is used in this example.
+The above will process any pending calendar invitations in the specified mailbox and accept any that have no conflicts (any others will be declined).  The accepted meeting will have the subject replaced by the organizer name (this only affects the meeting in the mailbox in which it was accepted) - similar to calendar assistant processing.  Certificate authentication is used in this example.
 
 ### Remove contact photos from all contacts (EXO)
 
