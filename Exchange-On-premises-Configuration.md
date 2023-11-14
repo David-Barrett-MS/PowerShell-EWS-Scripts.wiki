@@ -1,8 +1,8 @@
 # Exchange On-premises Configuration
 
-To be able to successfully use any of the scripts in this repository against Exchange on-premises, the minimum you need is an Exchange account.  It is helpful to also know the EWS URL of your organization (though the script will attempt to use AutoDiscover to find this if it is not supplied).
+All the EWS scripts in this repository require the EWS Managed API.  This can be downloaded and compiled from the [EWS Managed API Github Repository](https://github.com/OfficeDev/ews-managed-api), or alternatively you can download and use the [compiled binary](https://github.com/David-Barrett-MS/PowerShell-EWS-Scripts/blob/master/Legacy/Microsoft.Exchange.WebServices.dll) I have included in this repository.  Place the EWS API dll in the same folder as the script (that is where it looks first).  If the EWS API is not found in the current folder, the script will search Program Files for it (it is often installed with Office), but this will add a possibly significant start-up delay.
 
-The scripts require the EWS Managed API library to work.  This should be copied to the same folder as the script (though if not found there, the script will perform a search for it - it is often installed with Office).  The EWS API is available from [its Github repository](https://github.com/OfficeDev/ews-managed-api) (source code only, it will need to be compiled).  For convenience, I've also included a [compiled version](https://github.com/David-Barrett-MS/PowerShell-EWS-Scripts/blob/master/Legacy/Microsoft.Exchange.WebServices.dll) with the scripts in this repository.
+To be able to successfully use any of the scripts in this repository against Exchange on-premises, the minimum you need is an Exchange account.  It is helpful to also know the EWS URL of your organization (though the script will attempt to use AutoDiscover to find this if it is not supplied).
 
 ## Run scripts as the mailbox owner
 

@@ -1,5 +1,7 @@
 # Exchange Online OAuth Configuration
 
+All the EWS scripts in this repository require the EWS Managed API.  This can be downloaded and compiled from the [EWS Managed API Github Repository](https://github.com/OfficeDev/ews-managed-api), or alternatively you can download and use the [compiled binary](https://github.com/David-Barrett-MS/PowerShell-EWS-Scripts/blob/master/Legacy/Microsoft.Exchange.WebServices.dll) I have included in this repository.  Place the EWS API dll in the same folder as the script (that is where it looks first).  If the EWS API is not found in the current folder, the script will search Program Files for it (it is often installed with Office), but this will add a possibly significant start-up delay.
+
 To be able to successfully use any of the scripts in this repository against Exchange Online, you must set up an application registration in your tenant with the relevant access and permissions.  The application information can then be passed to the relevant script using the -OAuth parameters.  The OAuth parameters are common across all the scripts:
 
 `-OAuth`: this switch must be included to enable OAuth for the script.
