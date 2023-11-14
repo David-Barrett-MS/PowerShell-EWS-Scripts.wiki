@@ -21,13 +21,21 @@ $redirectUrl = "http://localhost/" # Delegate auth
 
 The examples are targeted at Exchange Online unless otherwise specified.
 
+<details>
+
+<summary>
+
 ### Accept all pending meeting requests that don't have a conflict, and decline those that do (EXO)
+
+</summary>
 
 ```powershell
 .\Update-FolderItems.ps1 -Mailbox $Mailbox -FolderPath "WellKnownFolderName.Inbox" -AcceptCalendarInvite -DeclineCalendarInviteIfConflict -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientIdAppPermissions -OAuthCertificate $certificate
 ```
 
 The above will process any pending calendar invitations in the specified mailbox and accept any that have no conflicts (any others will be declined).  Certificate authentication is used in this example.
+
+</details>
 
 ### Accept all pending meeting requests that don't have a conflict, replacing the subject of accepted meeting with Organiser name (EXO)
 
