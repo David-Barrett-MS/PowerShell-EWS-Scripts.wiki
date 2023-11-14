@@ -2,7 +2,7 @@
 
 This is a collection of PowerShell scripts that can perform a variety of mailbox related tasks using Exchange Web Services.  EWS is available in both Exchange Online ([until October 1, 2026](https://devblogs.microsoft.com/microsoft365dev/retirement-of-exchange-web-services-in-exchange-online/)) and on-premises.  Most scripts will work in either environment.
 
-Basic tasks can be achieved more easily using Graph (take a look at the [Microsoft Graph PowerShell SDK](https://docs.microsoft.com/en-us/graph/powershell/installation)), or experiment with [Graph Explorer](https://aka.ms/ge).
+Basic tasks can be achieved more easily using Graph; take a look at the [Microsoft Graph PowerShell SDK](https://docs.microsoft.com/en-us/graph/powershell/installation), or experiment with [Graph Explorer](https://aka.ms/ge).
 
 **All scripts are provided as samples only.**  It is up to the user to validate that they work, and to take any necessary precautions before running (e.g. backing up a mailbox).  Some of the scripts are potentially highly destructive (depending upon the parameters passed in).
 
