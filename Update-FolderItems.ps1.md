@@ -25,68 +25,39 @@ $redirectUrl = "http://localhost/" # Delegate auth
 
 </summary>
 
-<details>
-<summary>
-
 #### Accept all pending meeting requests that don't have a conflict, and decline those that do
-
-</summary>
 
 ```powershell
 .\Update-FolderItems.ps1 -Mailbox $Mailbox -FolderPath "WellKnownFolderName.Inbox" -AcceptCalendarInvite -DeclineCalendarInviteIfConflict -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientIdAppPermissions -OAuthCertificate $certificate
 ```
 
 The above will process any pending calendar invitations in the specified mailbox and accept any that have no conflicts (any others will be declined).  Certificate authentication is used in this example.
-</details>
-
-<details>
-<summary>
 
 #### Accept all pending meeting requests that don't have a conflict, replacing the subject of accepted meeting with Organiser name
-
-</summary>
 
 ```powershell
 .\Update-FolderItems.ps1 -Mailbox $Mailbox -FolderPath "WellKnownFolderName.Inbox" -AcceptCalendarInvite -DeclineCalendarInviteIfConflict -DeleteSubject -AddOrganizerToSubject -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientIdAppPermissions -OAuthCertificate $certificate
 ```
 
 The above will process any pending calendar invitations in the specified mailbox and accept any that have no conflicts (any others will be declined).  The accepted meeting will have the subject replaced by the organizer name (this only affects the meeting in the mailbox in which it was accepted) - similar to calendar assistant processing.  Certificate authentication is used in this example.
-</details>
-
-<details>
-<summary>
 
 #### Remove contact photos from all contacts
-
-</summary>
 
 ```powershell
 .\Update-FolderItems.ps1 -Mailbox $Mailbox -FolderPath "WellKnownFolderName.Contacts" -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl -DeleteContactPhoto
 ```
 
 The above will remove any contact photos from items in the Contacts folder of the mailbox.
-</details>
-
-<details>
-<summary>
 
 #### Update PR_SENSITIVITY and PR_RECIPIENT_REASSIGNMENT_PROHIBITED
-
-</summary>
 
 ```powershell
 .\Update-FolderItems.ps1 -Mailbox $Mailbox -FolderPath "WellKnownFolderName.Inbox" -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl -PropertiesMustMatch @{"0x00360003" = 2} -AddItemProperties @{"0x00360003" = 0; "0x002B000b" = $false } -WhatIf
 ```
 
 The above will search for any items that have PR_SENSITIVITY (MAPI property 0x0036003) set to a value of 2, and for those items it will set PR_SENSITIVITY to 0 and PR_RECIPIENT_REASSIGNMENT_PROHIBITED (MAPI property 0x002B00B) to false.  In this case, as `-WhatIf` is specified, no changes will be written - run without `-WhatIf` to make changes.
-</details>
-
-<details>
-<summary>
 
 #### List all items that have a specific retention policy applied
-
-</summary>
 
 ```powershell
 $items = .\Update-FolderItems.ps1 -Mailbox $Mailbox -FolderPath "WellKnownFolderName.Inbox" -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl -PropertiesMustExist @("0x30190102" ) -ListMatches
@@ -94,14 +65,8 @@ $items.Subject
 ```
 
 The above will search for any items that have a retention policy applied (they have PR_POLICY_TAG present) and then output the subject of those items.  The `$items` variable in this case captures all matching items, so you can also query other properties e.g. `$items.Id`.
-</details>
-
-<details>
-<summary>
 
 #### Delete the autocomplete cache from a mailbox
-
-</summary>
 
 ```powershell
 .\Update-FolderItems.ps1 -Mailbox $Mailbox -FolderPath "WellKnownFolderName.Root" -AssociatedItems -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl -PropertiesMustMatch @{"0x001A001F" = "IPM.Configuration.OWA.AutocompleteCache"} -Delete
@@ -109,61 +74,38 @@ The above will search for any items that have a retention policy applied (they h
 
 The above will delete the AutoComplete cache message from a mailbox (which will remove the Outlook email address cache).  Note that the message that needs to be deleted in Exchange On-premises is different (see example 10).
 
-</details>
-
-<details>
-<summary>
-
 #### Delete all messages where any recipient is not from one of the listed domains
-
-</summary>
 
 ```powershell
 .\Update-FolderItems.ps1 -Mailbox $Mailbox -FolderPath "WellKnownFolderName.Inbox" -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl -RecipientsNotFromDomains @("domain1.co.uk", "domain2.com", "domain3.com") -Delete -WhatIf
 ```
 
 The above will delete (if `-WhatIf` is removed) any message that has a recipient that is NOT included in the list of domains.
-</details>
-
-<details>
-<summary>
 
 #### Retrieve all messages where recipients are not from specific domains
 
-</summary>
 ```powershell
 $items = .\Update-FolderItems.ps1 -Mailbox $Mailbox -FolderPath "WellKnownFolderName.MsgFolderRoot" -ProcessSubfolders -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl -RecipientsNotFromDomains @("domain1.co.uk", "domain2.com", "domain3.com") -ListMatches
 $items | select subject | ft
 ```
 
 The above will retrieve all messages (it searches the whole mailbox) that have recipients who are NOT from the listed domains.  The list of matching messages is stored in `$items`, which is then used to show a list containing the subject of each message.  OAuth is used to log on (works with MFA) - the tenant Id must be specified, and the script will require consent.
-</details>
-
-<details>
-<summary>
 
 #### Resend messages
 
-</summary>
 ```powershell
 .\Update-FolderItems.ps1 -Mailbox $Mailbox -FolderPath "WellKnownFolderName.Inbox\Resend" -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthSecretKey $secretKey -Resend -ResendToForInReceivedHeader -ResendFrom "mailbox@domain.com" -ResendPrependText "This message (originally sent from <!-- %ORIGINALSENDER% --> to <!-- %ORIGINALRECIPIENTS% --> at <!-- %ORIGINALSENTTIME% -->) has been resent by an unmonitored mailbox." -ResendUpdatePrependTextFields -ResendCreateDraftOnly -SenderNotFromAddresses @("ignoresender@domain.com") -MaximumNumberOfItemsToProcess 10 -Impersonate
 ```
 
 The above will process the folder \Inbox\Resend and resend any items found within it that were not sent by ignoresender@domain.com.  A message is prepended to the message being resent (the fields will be replaced with the relevant data from the message).  In this case the message won't be sent, it will only be saved as a Draft (for testing purposes).  Only the first ten items will be processed (after which the script will go into -WhatIf mode and report only).
-</details>
-
-<details>
-<summary>
 
 #### Delete IPM.Note items create before a specific date
 
-</summary>
 ```powershell
 .\Update-FolderItems.ps1 -Mailbox mailbox@domain.com -ProcessSubfolders -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl -PropertiesMustMatch @{"0x001A001F" = "IPM.Note"} -CreatedBefore "01/01/2020" -Delete -WhatIf
 ```
 
 The above will find all email messages (items of message class IPM.Note) that were created before 1/1/2020 and delete them (if `-WhatIf` is removed).
-</details>
 </details>
 
 <details>
@@ -173,26 +115,15 @@ The above will find all email messages (items of message class IPM.Note) that we
 
 </summary>
 
-<details>
-<summary>
-
 #### Delete all rules set on public folders
-
-</summary>
 
 ```powershell
 .\Update-FolderItems.ps1 -Mailbox publicfolderowner@e19.local -AssociatedItems -PublicFolders -ProcessSubfolders -EwsUrl "https://e1.e19.local/EWS/Exchange.asmx" -Credential (Get-Credential) -PropertiesMustMatch @{"0x001A001F" = "IPM.Rule.Version2.Message"} -Delete  -HardDelete
 ```
 
 The above will find and delete all rules set on public folders in an Exchange On-premises environment.  Note that the authenticating account must have Owner rights over all the public folders for this to work.
-</details>
-
-<details>
-<summary>
 
 #### Delete Outlook autocomplete cache
-
-</summary>
 
 ```powershell
 $c = Get-Credential # Authenticate as user with ApplicationImpersonation permissions to target mailbox
@@ -201,7 +132,6 @@ $Mailbox = "1@e19.local"
 ```
 
 This will delete the Outlook autocomplete cache from the mailbox (equivalent to starting Outlook with /CleanAutoCompleteCache switch).
-</details>
 
 </details>
 
