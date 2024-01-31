@@ -76,10 +76,14 @@ The below guide gives the steps to register an application for use with scripts 
 
 ## Calling the script
 
-Once the above steps are completed, you should be able to test the appropriate script.  For example, to use the above details with the Remove-DuplicateItems.ps1 script, you would use the following command from PowerShell:
+Collate all the OAuth details needed to authenticate e.g.
 
-``` PowerShell
-.\Remove-DuplicateItems.ps1 -Mailbox 1@demonmaths.co.uk -Office365 -RecurseFolders -MatchEntireMailbox -OAuth -OAuthClientId f61d7821-7aaf-4d24-b34f-ca50528bcc7b -OAuthTenantId fc69f6a8-90cd-4047-977d-0c768925b8ec -OAuthSecretKey xx -Impersonate -WhatIf
+```powershell
+$SourceMailbox = "mailbox@domain.com"
+$clientId = "Application Id"
+$tenantId = "Tenant Id"
+$secretKey = "Secret key" # App only auth
+$redirectUrl = "http://localhost/code" # Delegate auth
 ```
 
-There is no need to pass in the `-OAuthRedirectUrl` parameter as we configured the default value for the script when registering the application.
+You can now pass these variables as parameters.  There are examples provided with each script that assume the above variables are set.
