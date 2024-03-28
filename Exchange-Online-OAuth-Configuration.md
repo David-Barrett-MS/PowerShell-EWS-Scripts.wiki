@@ -42,30 +42,6 @@ The below guide gives the steps to register an application for use with scripts 
 
 1. Choose **Register**. On the next page, copy the values of the **Application (client) ID** and **Directory (tenant) ID** and save them - these become the values for the `-OAuthClientId` and `-OAuthTenantId` parameters respectively when calling the script.
 
-### Configure application permissions
-
-1. Select **Manifest** in the left-hand navigation under **Manage**.
-
-1. Locate the `requiredResourceAccess` property in the manifest, and add the following inside the square brackets (`[]`):
-
-    ```json
-    {
-        "resourceAppId": "00000002-0000-0ff1-ce00-000000000000",
-        "resourceAccess": [
-            {
-                "id": "dc890d15-9560-4a4c-9b7f-a736ec74ec40",
-                "type": "Role"
-            }
-        ]
-    }
-    ```
-
-1. Select **Save**.
-
-1. Select **API permissions** under **Manage**. Confirm that the **full_access_as_app** permission is listed.
-
-1. Select **Grant admin consent for org** and accept the consent dialog.
-
 ### Configure secret key
 
 1. Select **Certificates & Secrets** in the left-hand navigation under **Manage**.
@@ -74,16 +50,17 @@ The below guide gives the steps to register an application for use with scripts 
 
 1. Copy the **Value** of the newly added client secret and store it securely.  This will be the value that is passed to the `-OAuthSecretKey` parameter when calling a script.
 
+### Configure application permissions
+
+1. To grant ApplicationImpersonation rights, follow this guide: [Application RBAC](https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac), and assign the **Application EWS.AccessAsApp** role.
+
+
 ## Calling the script
 
-Collate all the OAuth details needed to authenticate e.g.
+Once the above steps are completed, you should be able to test the appropriate script.  For example, to use the above details with the Remove-DuplicateItems.ps1 script, you would use the following command from PowerShell:
 
-```powershell
-$SourceMailbox = "mailbox@domain.com"
-$clientId = "Application Id"
-$tenantId = "Tenant Id"
-$secretKey = "Secret key" # App only auth
-$redirectUrl = "http://localhost/code" # Delegate auth
+``` PowerShell
+.\Remove-DuplicateItems.ps1 -Mailbox 1@demonmaths.co.uk -Office365 -RecurseFolders -MatchEntireMailbox -OAuth -OAuthClientId f61d7821-7aaf-4d24-b34f-ca50528bcc7b -OAuthTenantId fc69f6a8-90cd-4047-977d-0c768925b8ec -OAuthSecretKey xx -Impersonate -WhatIf
 ```
 
-You can now pass these variables as parameters.  There are examples provided with each script that assume the above variables are set.
+There is no need to pass in the `-OAuthRedirectUrl` parameter as we configured the default value for the script when registering the application.
