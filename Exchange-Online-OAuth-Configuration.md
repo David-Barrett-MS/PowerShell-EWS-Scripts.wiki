@@ -26,7 +26,7 @@ The scripts require no external libraries to use OAuth except when using certifi
 
 The full guidance for registering an application in Azure AD for it to be able to access mailboxes using EWS is documented here: [Register Your Application](https://learn.microsoft.com/en-us/exchange/client-developer/exchange-web-services/how-to-authenticate-an-ews-application-by-using-oauth#register-your-application)
 
-The below guide gives the steps to register an application for use with scripts in this repository using application access with secret key (the steps were taken from the above article, but I've included the specific requirements for the scripts).
+The below guide gives the steps to register an application for use with scripts in this repository using application access with secret key.  This access does not require consent (the consent is implicit when the permissions are granted).  The scripts also work with delegated authentication (which is granted via the Azure AD application registration).
 
 ### Register your application
 
