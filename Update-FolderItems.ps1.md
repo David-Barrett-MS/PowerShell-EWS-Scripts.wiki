@@ -17,35 +17,35 @@ $redirectUrl = "http://localhost/" # Delegate auth
 
 #### Accept all pending meeting requests that don't have a conflict, and decline those that do
 
+The below code will process any pending calendar invitations in the specified mailbox and accept any that have no conflicts (any others will be declined).  Certificate authentication is used in this example.
+
 ```powershell
 .\Update-FolderItems.ps1 -Mailbox $Mailbox -FolderPath "WellKnownFolderName.Inbox" -AcceptCalendarInvite -DeclineCalendarInviteIfConflict -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthCertificate $certificate
 ```
 
-The above will process any pending calendar invitations in the specified mailbox and accept any that have no conflicts (any others will be declined).  Certificate authentication is used in this example.
-
 #### Accept all pending meeting requests that don't have a conflict, replacing the subject of accepted meeting with Organiser name
+
+The code below will process any pending calendar invitations in the specified mailbox and accept any that have no conflicts (any others will be declined).  The accepted meeting will have the subject replaced by the organizer name (this only affects the meeting in the mailbox in which it was accepted) - similar to calendar assistant processing.  Certificate authentication is used in this example.
 
 ```powershell
 .\Update-FolderItems.ps1 -Mailbox $Mailbox -FolderPath "WellKnownFolderName.Inbox" -AcceptCalendarInvite -DeclineCalendarInviteIfConflict -DeleteSubject -AddOrganizerToSubject -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthCertificate $certificate
 ```
 
-The above will process any pending calendar invitations in the specified mailbox and accept any that have no conflicts (any others will be declined).  The accepted meeting will have the subject replaced by the organizer name (this only affects the meeting in the mailbox in which it was accepted) - similar to calendar assistant processing.  Certificate authentication is used in this example.
-
 #### Remove contact photos from all contacts
+
+The code below will remove any contact photos from items in the Contacts folder of the mailbox.
 
 ```powershell
 .\Update-FolderItems.ps1 -Mailbox $Mailbox -FolderPath "WellKnownFolderName.Contacts" -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl -DeleteContactPhoto
 ```
 
-The above will remove any contact photos from items in the Contacts folder of the mailbox.
-
 #### Update PR_SENSITIVITY and PR_RECIPIENT_REASSIGNMENT_PROHIBITED
+
+The code below will search for any items that have PR_SENSITIVITY (MAPI property 0x0036003) set to a value of 2, and for those items it will set PR_SENSITIVITY to 0 and PR_RECIPIENT_REASSIGNMENT_PROHIBITED (MAPI property 0x002B00B) to false.  In this case, as `-WhatIf` is specified, no changes will be written - run without `-WhatIf` to make changes.
 
 ```powershell
 .\Update-FolderItems.ps1 -Mailbox $Mailbox -FolderPath "WellKnownFolderName.Inbox" -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl -PropertiesMustMatch @{"0x00360003" = 2} -AddItemProperties @{"0x00360003" = 0; "0x002B000b" = $false } -WhatIf
 ```
-
-The above will search for any items that have PR_SENSITIVITY (MAPI property 0x0036003) set to a value of 2, and for those items it will set PR_SENSITIVITY to 0 and PR_RECIPIENT_REASSIGNMENT_PROHIBITED (MAPI property 0x002B00B) to false.  In this case, as `-WhatIf` is specified, no changes will be written - run without `-WhatIf` to make changes.
 
 #### List all items that have a specific retention policy applied
 
