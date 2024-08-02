@@ -11,19 +11,9 @@ $secretKey = "Secret key" # App only auth
 $redirectUrl = "http://localhost/" # Delegate auth
 ```
 
-<details>
-<summary>
-
 ## Examples
 
-</summary>
-
-<details>
-<summary>
-
 ### Exchange Online
-
-</summary>
 
 #### Accept all pending meeting requests that don't have a conflict, and decline those that do
 
@@ -106,14 +96,8 @@ The above will process the folder \Inbox\Resend and resend any items found withi
 ```
 
 The above will find all email messages (items of message class IPM.Note) that were created before 1/1/2020 and delete them (if `-WhatIf` is removed).
-</details>
-
-<details>
-<summary>
 
 ### Exchange On-premises
-
-</summary>
 
 #### Delete all rules set on public folders
 
@@ -133,17 +117,7 @@ $Mailbox = "1@e19.local"
 
 This will delete the Outlook autocomplete cache from the mailbox (equivalent to starting Outlook with /CleanAutoCompleteCache switch).
 
-</details>
-
-</details>
-
-<details>
-
-<summary>
-
 ## Parameters
-
-</summary>
 
 `-Mailbox`: Specifies the source mailbox (from which items will be moved/copied).
 
@@ -258,5 +232,3 @@ This will delete the Outlook autocomplete cache from the mailbox (equivalent to 
 `-TraceFile`: Write all EWS traffic (requests/responses/headers) to the specified file.
 
 `-WhatIf`: If set, no changes will be made to the target mailbox (but actions that would be taken will be logged).
-
-</details>
