@@ -31,7 +31,7 @@ The above will process the whole (Office 365 hosted) mailbox and delete (to Dele
 ## Example 3
 
 ```
-.\Remove-DuplicateItems.ps1 -Mailbox $mailbox -Office365 -OAuth -OAuthClientId $clientId -OAuthTenantId $tenantId -OAuthSecretKey $secretKey -RecurseFolders -MatchEntireMailbox -DuplicateTargetFolder "\Duplicates"
+.\Remove-DuplicateItems.ps1 -Mailbox $mailbox -Office365 -OAuth -OAuthClientId $clientId -OAuthTenantId $tenantId -OAuthSecretKey $secretKey -RecurseFolders -MatchEntireMailbox -DuplicatesTargetFolder "\Duplicates"
 ```
 
 The above will process the whole (Office 365 hosted) mailbox and move any duplicates it finds of items to the specified folder (in this case, a folder called Duplicates that is found directly underneath Top of Information Store).  Duplicates will be matched across the entire mailbox.
