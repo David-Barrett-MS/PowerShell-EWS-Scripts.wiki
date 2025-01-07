@@ -31,6 +31,23 @@ $customItems = .\Search-MailboxItems.ps1 -Mailbox $Mailbox -IncludeFolderList @(
 
 The above will search for all IPM.Note.Custom items in the whole mailbox and pipes the matches to a PowerShell variable.
 
+### Find all items in a mailbox from specific sender
+
+```PowerShell
+.\Search-MailboxItems.ps1 -Mailbox $Mailbox -IncludeFolderList @("WellKnownFolderName.MsgFolderRoot") -ProcessSubfolders -Sender "sender@domain.com" -Office365 -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthSecretKey $secretKey
+```
+
+The above will search for all messages received from a specific sender over the entire mailbox.
+
+### Delete all items in a mailbox from specific sender
+
+```PowerShell
+.\Search-MailboxItems.ps1 -Mailbox $Mailbox -IncludeFolderList @("WellKnownFolderName.MsgFolderRoot") -ProcessSubfolders -Sender "sender@domain.com" -Delete -Office365 -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthSecretKey $secretKey
+```
+
+The above will search for all messages received from a specific sender over the entire mailbox, and delete any found.  The delete will be a move to Deleted Items (unless the items are found in the Deleted Items folder, in which case it will be a soft delete).  The -HardDelete parameter can be used to hard delete the item (see [documentation here](https://learn.microsoft.com/en-us/exchange/client-developer/exchange-web-services/deleting-items-by-using-ews-in-exchange)).
+
+
 ## Parameters
 
 `-Mailbox`: Specifies the mailbox to be accessed..
