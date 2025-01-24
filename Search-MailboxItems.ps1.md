@@ -96,7 +96,7 @@ The above will search the Inbox and subfolders for messages received from a spec
 
 `-Credential`: Credentials used to authenticate with EWS (provided as `PSCredential`).
 
-`-OAuth`: when specified, will use OAuth to access the mailbox (required for MFA enabled accounts) - this requires the ADAL dlls to be available.
+`-OAuth`: when specified, will use OAuth to access the mailbox (required for MFA enabled accounts).
 
 `-OAuthClientId`: The application Id as registered in Azure AD.  If not specified, a global registration will be used that supports delegated access only (and will need consent to be able to access mailboxes).
 
@@ -106,13 +106,15 @@ The above will search the Inbox and subfolders for messages received from a spec
 
 `-OAuthSecretKey`: Secret key to be used when obtaining access token.  If this is specified, then application permissions are requested and no user log-on will be required.
 
-`-OAuthCertificate`: The OAuth certificate to be used when obtaining access token.  Application permissions are requested in this scenario.  You can obtain a certificate from your own certificate store using the thumbprint: Get-Item Cert:\CurrentUser\My\50B510B4AE120D9B0EE3F059B6DD494469CD6D3B.
+`-OAuthCertificate`: The OAuth certificate to be used when obtaining access token (requires MSAL dll).  Application permissions are requested in this scenario.  You can obtain a certificate from your own certificate store using the thumbprint: `Get-Item Cert:\CurrentUser\My\50B510B4AE120D9B0EE3F059B6DD494469CD6D3B`.
 
 `-Impersonate`: If set, ApplicationImpersonation is used to access the mailbox(es).
 
 `-EwsUrl`: EWS Url (if omitted, and -Office365 not specified, then autodiscover is used).
 
 `-Office365`: If set, requests are directed to Office 365 endpoint (overrides -EwsUrl).
+
+`-ForceTLS12`: If specified, only TLS 1.2 connections will be negotiated.
 
 `-EWSManagedApiPath`: Path to managed API (if omitted, a search of standard paths is performed).
 
@@ -121,11 +123,5 @@ The above will search the Inbox and subfolders for messages received from a spec
 `-AllowInsecureRedirection`: If set, insecure redirection will be allowed during AutoDiscover.
 
 `-LogFile`: Logs script activity to the specified file.
-
-`-VerboseLogFile`: Logs verbose information to the specified file.
-
-`-DebugLogFile`: Logs debug information to the specified file.
-
-`-FastFileLogging`: If set, an optimised log file creator is used that should be signficantly faster (but may leave file lock applied if script is cancelled).
 
 `-TraceFile`: Write all EWS traffic (requests/responses/headers) to the specified file.

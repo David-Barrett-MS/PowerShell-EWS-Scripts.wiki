@@ -201,7 +201,7 @@ This will delete the Outlook autocomplete cache from the mailbox (equivalent to 
 
 `-Credential`: Credentials used to authenticate with EWS (provided as `PSCredential`).
 
-`-OAuth`: when specified, will use OAuth to access the mailbox (required for MFA enabled accounts) - this requires the ADAL dlls to be available.
+`-OAuth`: when specified, will use OAuth to access the mailbox (required for MFA enabled accounts).
 
 `-OAuthClientId`: The application Id as registered in Azure AD.  If not specified, a global registration will be used that supports delegated access only (and will need consent to be able to access mailboxes).
 
@@ -211,7 +211,7 @@ This will delete the Outlook autocomplete cache from the mailbox (equivalent to 
 
 `-OAuthSecretKey`: Secret key to be used when obtaining access token.  If this is specified, then application permissions are requested and no user log-on will be required.
 
-`-OAuthCertificate`: The OAuth certificate to be used when obtaining access token.  Application permissions are requested in this scenario.  You can obtain a certificate from your own certificate store using the thumbprint: `Get-Item Cert:\CurrentUser\My\50B510B4AE120D9B0EE3F059B6DD494469CD6D3B`.
+`-OAuthCertificate`: The OAuth certificate to be used when obtaining access token (requires MSAL dll).  Application permissions are requested in this scenario.  You can obtain a certificate from your own certificate store using the thumbprint: `Get-Item Cert:\CurrentUser\My\50B510B4AE120D9B0EE3F059B6DD494469CD6D3B`.
 
 `-Impersonate`: If set, ApplicationImpersonation is used to access the mailbox(es).
 
