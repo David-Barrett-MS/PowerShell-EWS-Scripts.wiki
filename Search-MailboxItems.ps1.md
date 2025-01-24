@@ -47,6 +47,14 @@ The above will search for all messages received from a specific sender over the 
 
 The above will search for all messages received from a specific sender over the entire mailbox, and delete any found.  The delete will be a move to Deleted Items (unless the items are found in the Deleted Items folder, in which case it will be a soft delete).  The -HardDelete parameter can be used to hard delete the item (see [documentation here](https://learn.microsoft.com/en-us/exchange/client-developer/exchange-web-services/deleting-items-by-using-ews-in-exchange)).
 
+### Delete items within Inbox and subfolders from specific sender and more than 30 days old
+
+```PowerShell
+.\Search-MailboxItems.ps1 -Mailbox $Mailbox -IncludeFolderList @("WellKnownFolderName.Inbox") -ProcessSubfolders -Sender "sender@domain.com" -CreatedBefore $([DateTime]::Today.AddDays(-30)) -Delete -Office365 -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthSecretKey $secretKey
+```
+
+The above will search the Inbox and subfolders for messages received from a specific sender and created more than 30 days ago.  The delete will be a move to Deleted Items (unless the items are found in the Deleted Items folder, in which case it will be a soft delete).  The -HardDelete parameter can be used to hard delete the item (see [documentation here](https://learn.microsoft.com/en-us/exchange/client-developer/exchange-web-services/deleting-items-by-using-ews-in-exchange)).
+
 
 ## Parameters
 
@@ -73,6 +81,8 @@ The above will search for all messages received from a specific sender over the 
 `-Subject`: If specified, items will match if the subject contains this string.
 
 `-Sender`: Will match only items with the specified sender.
+
+`-SenderDisplayName`: Will match only items with the specified sender display name.  If Sender is also specified, then Sender must also match.
 
 `-MessageId`: Only item(s) with this MessageId will be matched.
 
