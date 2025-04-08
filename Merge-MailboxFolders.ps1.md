@@ -14,13 +14,11 @@ $secretKey = "Secret key" # App only auth
 $redirectUrl = "http://localhost/code" # Delegate auth
 ```
 
-<details>
-
-<summary>Examples</summary>
-
 ## Examples
 
-### Restore Inbox items to primary mailbox from archive (EXO)
+### Example 1
+
+Restore Inbox items to primary mailbox from archive (both mailboxes are in Exchange Online).
 
 ```powershell
 .\Merge-MailboxFolder.ps1 -SourceMailbox $SourceMailbox -SourceArchive -MergeFolderList @{"WellKnownFolderName.Inbox"= "Inbox"} -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl
@@ -28,43 +26,56 @@ $redirectUrl = "http://localhost/code" # Delegate auth
 
 Note: Only the Inbox will be processed (no subfolders).  Use `-CreateTargetFolder -ProcessSubfolders` to move the folder tree.
 
-### Move all Inbox items from primary mailbox to archive (EXO)
+### Example 2
+
+Move all Inbox items from primary mailbox to archive (both mailboxes are in Exchange Online).
 
 ```powershell
 .\Merge-MailboxFolder.ps1 -SourceMailbox $SourceMailbox -TargetArchive -MergeFolderList @{"Inbox" = "WellKnownFolderName.Inbox"} -CreateTargetFolder -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl
 ```
 
-### Move Inbox and subfolders from primary mailbox to archive (EXO)
+### Example 3
+
+Move Inbox and subfolders from primary mailbox to archive (both mailboxes are in Exchange Online).
 
 ```powershell
 .\Merge-MailboxFolder.ps1 -SourceMailbox $SourceMailbox -TargetArchive -MergeFolderList @{"Inbox"= "WellKnownFolderName.Inbox"} -ProcessSubfolders -CreateTargetFolder -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl
 ```
 
-### Move Inbox and Sent Items (including subfolders) from primary mailbox to archive (EXO)
+### Example 4
+
+Move Inbox and Sent Items (including subfolders) from primary mailbox to archive (both mailboxes are in Exchange Online).
 
 ```powershell
 .\Merge-MailboxFolder.ps1 -SourceMailbox $SourceMailbox -TargetArchive -MergeFolderList @{"Inbox"= "WellKnownFolderName.Inbox"; "Sent Items"= "WellKnownFolderName.SentItems"} -ProcessSubfolders -CreateTargetFolder -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl
 ```
 
-### Move Inbox and Sent Items (including subfolders) from archive mailbox to primary, with exclusions (EXO)
+### Example 5
+
+Move Inbox and Sent Items (including subfolders) from archive mailbox to primary, with exclusions (both mailboxes are in Exchange Online).
 
 ```powershell
 .\Merge-MailboxFolder.ps1 -SourceMailbox $SourceMailbox -SourceArchive -MergeFolderList @{"WellKnownFolderName.Inbox"= "Inbox"; "WellKnownFolderName.SentItems"= "Sent Items"} -ExcludeFolderList @("\Inbox\2018","\Inbox\2019") -ProcessSubfolders -CreateTargetFolder -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl
 ```
 
-### Restore all items to primary mailbox from archive (Exchange on-premises)
+### Example 6
+
+Restore all items to primary mailbox from archive (both mailboxes are in Exchange Online).
+
+```powershell
+.\Merge-MailboxFolder.ps1 -SourceMailbox $SourceMailbox -SourceArchive -ProcessSubfolders -CreateTargetFolder -Office365 -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthRedirectUri $redirectUrl
+```
+
+
+### Example 7
+
+Restore all items to primary mailbox from archive (both mailboxes are in Exchange on-premises).
 
 ```powershell
 .\Merge-MailboxFolder.ps1 -SourceMailbox $SourceMailbox -SourceArchive -ProcessSubfolders -CreateTargetFolder -Credential (Get-Credential) -EwsUrl "https://e1.e19.local/EWS/Exchange.asmx"
 ```
 
 Note: the user will be prompted to enter the credentials to the mailbox.
-
-</details>
-
-<details>
-
-<summary>Parameters</summary>
 
 ## Parameters
 
@@ -159,5 +170,3 @@ Note: the user will be prompted to enter the credentials to the mailbox.
 `-TraceFile`: Write all EWS traffic (requests/responses/headers) to the specified file.
 
 `-BatchSize`: Batch size (number of items batched into one EWS request) - this will be decreased if throttling is detected.
-
-</details>
