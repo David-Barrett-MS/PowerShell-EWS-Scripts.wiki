@@ -1,6 +1,6 @@
 # Applying retention tags to the Calendar folder of a mailbox
 
-This is a fully worked example showing how to apply retention tags to the Calendar folder using EWS.  This sample uses the Update-Folders.ps1 script.
+This is a fully worked example showing how to apply retention tags to the Calendar folder using EWS.  This sample uses the [Update-Folders.ps1](https://github.com/David-Barrett-MS/PowerShell-EWS-Scripts/blob/master/Legacy/Update-Folders.ps1) script.
 
 ## Initial Configuration
 
@@ -37,18 +37,18 @@ Now that the policy is applied to the folder, we need to read the MAPI retention
 #### Configure SOAPe to connect to the test mailbox
 
 - Open SOAPe.
-- On *SOAP URL* tab, select Office 365.
-- On *Authentication* tab, click OAuth Settings to open the OAuth configuration window.  Fill in the required information (using an app auth flow, e.g. secret key) - you can use the same application that is set up for running the script.  When you click Acquire (to authenticate and acquire a token), you should see the token appear in the Token textbox in the main SOAPe window.  If an error occurs, the error response will be shown there instead.  When a token is successfully obtained, close the auth config window and move on to the next step.
-- On *EWS Header* tab, enter the SMTP address of the test mailbox, and choose *Primary SMTP Address" as the identifier in the drop-down.  Set the Exchange version to Exchange2016.
+- On *SOAP URL* tab, select **Office 365**.
+- On *Authentication* tab, click **OAuth Settings** to open the OAuth configuration window.  Fill in the required information (using an app auth flow, e.g. secret key) - you can use the same application that is set up for running the script.  When you click Acquire (to authenticate and acquire a token), you should see the token appear in the Token textbox in the main SOAPe window.  If an error occurs, the error response will be shown there instead.  When a token is successfully obtained, close the auth config window and move on to the next step.
+- On *EWS Header* tab, enter the SMTP address of the test mailbox, and choose **Primary SMTP Address** as the identifier in the drop-down.  Set the Exchange version to **Exchange2016**.
 
 #### Retrieve the retention properties from the test folder
 
 The final step before being able to apply the retention policy to other folders is to retrieve the property values from the test folder.
 
-- From SOAPe main window, click Load from Template.
-- In the drop-down, select FindFolder to load that template (if the Load button is highlighted you may need to click that to load - this happens if another template is currently loaded).
-- For FolderId, enter Inbox (this is because I created my Retention Test folder under the Inbox).  Click Apply to send the template to the main window.
-- From the main window, click Send.
+- From SOAPe main window, click **Load from Template**.
+- In the drop-down, select **FindFolder** to load that template (if the **Load** button is highlighted you may need to click that to load - this happens if another template is currently loaded).
+- For *FolderId*, enter **Inbox** (this is because I created my Retention Test folder under the Inbox).  Click **Apply** to send the template to the main window.
+- From the main window, click **Send**.
 - You should see a response that contains all subfolders of the Inbox.  In my case, I have a single folder which is the folder I want:
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -78,12 +78,12 @@ The final step before being able to apply the retention policy to other folders 
   </s:Body>
 </s:Envelope>
 ```
-- Now we have the FolderId (in SOAPe, right-click that and select *Copy ItemId (Id only)*), we perform a GetFolder to retrieve the retention properties.
-- From SOAPe main windows, click Load Template (or use the existing template window if still open).
-- Choose the GetFolder template from the drop-down (click Load if necessary).
-- Paste the FolderId copied from the FindFolder response.
-- Click Apply to send this template to the main window.
-- In the SOAPe main window, we need to add the retention ExtendedProperties that we want to retrieve.  This can be done by right-clicking the Request window and choosing *Add Extended Property* (for each require property), or by editing the request directly.  This is the request based on the response above:
+- Now we have the FolderId (in SOAPe, right-click that and select **Copy ItemId (Id only)**), we perform a GetFolder to retrieve the retention properties.
+- From SOAPe main windows, click **Load Template** (or use the existing template window if still open).
+- Choose the **GetFolder** template from the drop-down (click Load if necessary).
+- Paste the *FolderId* copied from the FindFolder response.
+- Click **Apply** to send this template to the main window.
+- In the SOAPe main window, we need to add the retention ExtendedProperties that we want to retrieve.  This can be done by right-clicking the Request window and choosing *Add Extended Property* (for each required property), or by editing the request directly.  This is the request based on the response above (note that these values will change depending upon the policy applied):
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:t="http://schemas.microsoft.com/exchange/services/2006/types">
@@ -132,7 +132,7 @@ The final step before being able to apply the retention policy to other folders 
 
 ## Run the Update-Folders.ps1 script to apply the retention policy to folders within a mailbox
 
-Now that we have the retention properties that apply the policy we want, we need to apply the same to any other folder.  This can be done with the Update-Folder.ps1 script using the -AddFolderProperties parameter to specify the properties and their values.
+Now that we have the retention properties that apply the policy we want, we need to apply the same to any other folder.  This can be done with the Update-Folder.ps1 script using the *-AddFolderProperties* parameter to specify the properties and their values.
 
 This can be done by setting relevant variables to pass to the script (this makes further automation easier e.g. running against multiple mailboxes):
 
@@ -145,8 +145,9 @@ $secretKey = "CLIENT SECRET KEY"
 $mailbox = "MAILBOX SMTP ADDRESS"
 ```
 
-Once the variable are set
+Once the variable are set:
 
 ```powershell
 .\Update-Folders.ps1 -Mailbox $Mailbox -FolderPaths $foldersToApplyPolicyTo -Office365 -AddFolderProperties $retentionPolicyProperties -OAuth -OAuthTenantId $tenantId -OAuthClientId $clientId -OAuthSecretKey $secretKey
 ```
+
