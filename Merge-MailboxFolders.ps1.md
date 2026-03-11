@@ -1,7 +1,7 @@
 # Summary
 
 > **Note:** To move items between mailboxes using Microsoft Graph, you need to use the Import/Export API.  Sample script for this is available here: https://github.com/David-Barrett-MS/PowerShell/blob/main/Graph/ImportExport-Messages.ps1.
-> This script will not work against Exchange Online after [EWS Deprecation](https://techcommunity.microsoft.com/blog/exchange/exchange-online-ews-your-time-is-almost-up/4492361) is complete.
+> Merge-MailboxFolders.ps1 will not work against Exchange Online after [EWS Deprecation](https://techcommunity.microsoft.com/blog/exchange/exchange-online-ews-your-time-is-almost-up/4492361) is complete (but will still work for Exchange On-premises).
 
 [Merge-MailboxFolders.ps1](https://github.com/David-Barrett-MS/PowerShell-EWS-Scripts/blob/master/Legacy/Merge-MailboxFolder.ps1) is a PowerShell script that uses EWS (requires the EWS Managed API) to merge folders within a mailbox and in some scenarios move folders and items between mailboxes.  It can be used for multiple folders, and automated against multiple mailboxes.  The script handles throttling and so works against large Office 365 mailboxes.
 
