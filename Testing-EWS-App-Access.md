@@ -72,7 +72,7 @@ Treat the client secret as a password. Do not place it in a shared script or com
 
 5. Wait for the configuration change to propagate. It can take up to 24 hours.
 
-6. Download the script from the [Legacy folder](https://github.com/David-Barrett-MS/PowerShell-EWS-Scripts/tree/master/Legacy), then run it using application authentication. The `-Mailbox` parameter is required for application permissions because the script accesses that mailbox using Exchange impersonation:
+6. Download [Test-EWSAppAccess.ps1](https://github.com/David-Barrett-MS/PowerShell-EWS-Scripts/blob/master/Legacy/Test-EWSAppAccess.ps1), then run it using application authentication. The `-Mailbox` parameter is required for application permissions:
 
 	```powershell
 	.\Test-EWSAppAccess.ps1 `
@@ -88,7 +88,7 @@ Treat the client secret as a password. Do not place it in a shared script or com
 	Application <AppId> successfully accessed mailbox <mailbox>
 	```
 
-	Save the output and confirm that the process exit code is `0`:
+	Save/note the output and confirm that the process exit code is `0`:
 
 	```powershell
 	$LASTEXITCODE
