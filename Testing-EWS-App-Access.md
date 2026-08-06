@@ -18,7 +18,7 @@ You need:
 * An app registration in the same tenant as the mailbox.
 * EWS application permission granted to the app, with tenant-wide admin consent. The app must be configured to authenticate with either a client secret or certificate.
 * Exchange Online PowerShell and permission to run `Get-OrganizationConfig` and `Set-OrganizationConfig`.
-* Windows PowerShell or PowerShell 7, and the dependencies described in the script. The script can search common Program Files locations for the EWS Managed API and requires the MSAL library when certificate authentication is used.
+* Windows PowerShell or PowerShell 7. The EWS Managed API is not required; the script sends EWS requests directly over HTTPS. The MSAL library is required only when certificate authentication is used.
 
 Record these values before starting:
 
