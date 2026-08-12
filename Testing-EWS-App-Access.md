@@ -16,9 +16,9 @@ You need:
 
 * A test Microsoft 365 tenant and a test mailbox. The script does not require any mailbox message to exist; it validates access by retrieving the Inbox folder metadata.
 * An app registration in the same tenant as the mailbox.
-* EWS application permission granted to the app, with tenant-wide admin consent. The app must be configured to authenticate with either a client secret or certificate.
+* EWS application permission granted to the app, with consent, for the mailbox(es) being tested. The app must be configured to authenticate with either a client secret or certificate.
 * Exchange Online PowerShell and permission to run `Get-OrganizationConfig` and `Set-OrganizationConfig`.
-* Windows PowerShell or PowerShell 7. The EWS Managed API is not required; the script sends EWS requests directly over HTTPS. No MSAL library is required for certificate authentication; the script builds the client assertion directly from the certificate.
+* Windows PowerShell or PowerShell 7. The script has no external dependencies.
 
 Record these values before starting:
 
