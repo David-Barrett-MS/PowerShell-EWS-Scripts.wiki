@@ -1,6 +1,6 @@
 # Testing EWS application access and EWSAllowedAppIDs
 
-This guide explains how to use [Test-EWSAppAccess.ps1](https://github.com/David-Barrett-MS/PowerShell-EWS-Scripts/blob/master/Legacy/Test-EWSAppAccess.ps1) to verify the Exchange Online EWS application ID allow list. The script tests real mailbox access by obtaining an OAuth token and reading the Inbox. It reports success or failure and returns exit code `0` or `1` respectively.
+This guide explains how to use [Test-EWSAppAccess.ps1](https://github.com/David-Barrett-MS/PowerShell-EWS-Scripts/blob/master/Legacy/Test-EWSAppAccess.ps1) to verify the Exchange Online EWS application ID allow list. The script tests real mailbox access by obtaining an OAuth token and querying the mailbox's Inbox folder metadata. It reports success or failure and returns exit code `0` or `1` respectively.
 
 > **Important:** Perform this procedure in a test tenant first. Removing an application from the allow list can stop production workloads from accessing EWS after the configuration has propagated.
 
@@ -14,22 +14,22 @@ Changes to `EwsAllowedAppIDs` can take up to 24 hours to take effect because Exc
 
 You need:
 
-* A test Microsoft 365 tenant and a test mailbox with at least one Inbox item. The script reads the first Inbox item, so an empty Inbox will result in a failed test.
+* A test Microsoft 365 tenant and a test mailbox. The script does not require any mailbox message to exist; it validates access by retrieving the Inbox folder metadata.
 * An app registration in the same tenant as the mailbox.
 * EWS application permission granted to the app, with tenant-wide admin consent. The app must be configured to authenticate with either a client secret or certificate.
 * Exchange Online PowerShell and permission to run `Get-OrganizationConfig` and `Set-OrganizationConfig`.
-* Windows PowerShell or PowerShell 7. The EWS Managed API is not required; the script sends EWS requests directly over HTTPS. The MSAL library is required only when certificate authentication is used.
+* Windows PowerShell or PowerShell 7. The EWS Managed API is not required; the script sends EWS requests directly over HTTPS. No MSAL library is required for certificate authentication; the script builds the client assertion directly from the certificate.
 
 Record these values before starting:
 
 ```powershell
 $tenantId = "<tenant ID>"
 $appId = "<application (client) ID>"
-$mailbox = "<test mailbox SMTP address>"
+$mailbox = "<test mailbox SMTP address>"   # required for application permissions / impersonation
 $secretKey = "<client secret value>"
 ```
 
-Treat the client secret as a password. Do not place it in a shared script or commit it to source control.
+For delegated authentication, `-Mailbox` is not required. For application permissions, the mailbox must be supplied because the script uses impersonation to access that mailbox. Treat the client secret as a password. Do not place it in a shared script or commit it to source control.
 
 ## Test the app while it is allowed
 
@@ -72,7 +72,7 @@ Treat the client secret as a password. Do not place it in a shared script or com
 
 5. Wait for the configuration change to propagate. It can take up to 24 hours.
 
-6. Download [Test-EWSAppAccess.ps1](https://github.com/David-Barrett-MS/PowerShell-EWS-Scripts/blob/master/Legacy/Test-EWSAppAccess.ps1), then run it using application authentication. The `-Mailbox` parameter is required for application permissions:
+6. Download [Test-EWSAppAccess.ps1](https://github.com/David-Barrett-MS/PowerShell-EWS-Scripts/blob/master/Legacy/Test-EWSAppAccess.ps1), then run it using application authentication. The `-Mailbox` parameter is required for application permissions because the script impersonates that mailbox:
 
 	```powershell
 	.\Test-EWSAppAccess.ps1 `
@@ -133,7 +133,7 @@ The test demonstrates the allow-list behavior when all of the following are true
 * The app can obtain an OAuth token.
 * The app has EWS application permission and admin consent.
 * `EWSEnabled` is `True`.
-* The test mailbox contains at least one Inbox item.
+* The app can access the target mailbox and retrieve the Inbox folder metadata.
 * The App ID is present for the successful test and absent for the failed test.
 * At least 24 hours has elapsed after each allow-list change.
 
